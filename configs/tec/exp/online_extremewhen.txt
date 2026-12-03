@@ -1,0 +1,11 @@
+full
+dtd@0.125
+kv:window=4,comp=0:18+dtd@0.125
+visionzip@0.125
+kv:window=4,fold=1,comp=0:18+visionzip@0.125
+tome@0.125
+kv:window=4,fold=1,comp=0:18,readers=all+tome@0.125
+novacov@0.125
+kv:window=4,comp=0:18+novacov@0.125
+coverfold@0.125
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.125

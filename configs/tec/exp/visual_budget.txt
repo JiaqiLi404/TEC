@@ -1,0 +1,8 @@
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.125
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.25
+coverfold@0.125
+coverfold@0.25
+kv:window=4,fold=1,comp=0:18+coverfold@0.125
+kv:window=4,fold=1,comp=0:18+coverfold@0.25
+novacov@0.125
+novacov@0.25

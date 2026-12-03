@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TEC arXiv" width="106" height="30" viewBox="0 0 106 30">
+  <title>TEC arXiv</title>
+  <rect x=".5" y=".5" width="105" height="29" rx="7" fill="#E2F2F0" stroke="#ACD4CF"/>
+  <g transform="translate(6 4)" fill="none" stroke="#075E61" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 2.5h8.6L18 7.2v12.3H4.7z M13.2 2.8v4.9h4.5 M8 11.1h6.8 M8 14.6h5.5"/></g>
+  <text x="34" y="19.7" fill="#075E61" font-size="13" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">TEC arXiv</text>
+</svg>

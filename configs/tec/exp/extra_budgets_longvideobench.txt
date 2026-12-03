@@ -1,0 +1,12 @@
+novacov@1t
+kv:window=4,comp=0:18+novacov@1t
+visionzip@1t
+kv:window=4,fold=1,comp=0:18+visionzip@1t
+coverfold@1t
+kv:window=4,fold=1,comp=0:18,readers=stamps+coverfold@1t
+novacov@0.33
+kv:window=4,comp=0:18+novacov@0.33
+visionzip@0.33
+kv:window=4,fold=1,comp=0:18+visionzip@0.33
+coverfold@0.33
+kv:window=4,fold=1,comp=0:18,readers=stamps+coverfold@0.33

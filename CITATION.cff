@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: "Please cite the paper for each method you use. The README includes both BibTeX entries."
+title: "TEC and CoverFold, with SemVID"
+type: software
+authors:
+  - name: "TEC, CoverFold and SemVID contributors"
+repository-code: "https://github.com/JiaqiLi404/TEC"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  status: preprint
+  title: "From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs"
+  authors:
+    - family-names: Li
+      given-names: Jiaqi
+    - family-names: Wang
+      given-names: Guangming
+    - family-names: Zheng
+      given-names: Shuntian
+    - family-names: Lu
+      given-names: Xiaoman
+    - family-names: Pham
+      given-names: Hoang Hai
+    - family-names: Zhang
+      given-names: Shuyan
+    - family-names: Wen
+      given-names: Yue
+    - family-names: Shen
+      given-names: Yixian
+    - family-names: Chen
+      given-names: Yongbo
+    - family-names: Gu
+      given-names: Sai
+    - family-names: Wang
+      given-names: Hesheng
+    - family-names: Guan
+      given-names: Yu
+  year: 2026
+  journal: arXiv
+  doi: "10.48550/arXiv.2611.41777"
+  url: "https://arxiv.org/abs/2611.41777"
+references:
+  - type: conference-paper
+    title: "Keeping the evidence chain: Semantic evidence allocation for training-free token pruning in video temporal grounding"
+    authors:
+      - family-names: Li
+        given-names: Jiaqi
+      - family-names: Zheng
+        given-names: Shuntian
+      - family-names: Shen
+        given-names: Yixian
+      - family-names: Huang
+        given-names: Jia-Hong
+      - family-names: Lu
+        given-names: Xiaoman
+      - family-names: Ni
+        given-names: Minzhe
+      - family-names: Guan
+        given-names: Yu
+    collection-title: "European Conference on Computer Vision"
+    start: 549
+    end: 567
+    publisher:
+      name: Springer
+    year: 2026
+    doi: "10.1007/978-3-032-37095-2_30"
+    url: "https://arxiv.org/pdf/2603.05663"

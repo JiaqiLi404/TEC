@@ -1,0 +1,2 @@
+kv:window=0,fold=1,comp=0:18,readers=all+coverfold@0.125
+kv:window=0,fold=1,comp=0:18,readers=all+coverfold@0.25

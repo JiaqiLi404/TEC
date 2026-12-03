@@ -1,0 +1,16 @@
+novacov@1t
+kv:window=4,comp=0:18+novacov@1t
+visionzip@1t
+kv:window=4,fold=1,comp=0:18+visionzip@1t
+coverfold@0.001
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.001
+novacov@0.33
+kv:window=4,comp=0:18+novacov@0.33
+visionzip@0.33
+kv:window=4,fold=1,comp=0:18+visionzip@0.33
+coverfold@0.33
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.33
+coverfold@0.0625
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.0625
+coverfold@0.1875
+kv:window=4,fold=1,comp=0:18,readers=all+coverfold@0.1875

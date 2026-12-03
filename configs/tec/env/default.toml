@@ -1,0 +1,10 @@
+# Relative paths start at this file. Copy it to default.local.toml to use other locations.
+[paths]
+data_root = "../../../data"
+model_root = "../../../checkpoints"
+artifact_root = "../../../artifacts"
+
+[runtime]
+device = "cuda"
+dtype = "bfloat16"
+attn = "sdpa"

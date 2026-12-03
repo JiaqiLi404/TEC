@@ -1,0 +1,10 @@
+coverfold@0.125
+coverfold@0.25
+kv:window=4,fold=1,comp=0:32,state=main+coverfold@0.125
+kv:window=4,fold=1,comp=0:32,readers=all,state=main+coverfold@0.125
+kv:window=4,fold=1,comp=0:16+coverfold@0.125
+kv:window=4,fold=1,comp=0:32,state=main+coverfold@0.25
+kv:window=4,fold=1,comp=0:32,readers=all,state=main+coverfold@0.25
+kv:window=4,fold=1,comp=0:16+coverfold@0.25
+kv:window=4,fold=1,comp=0:16,readers=all+coverfold@0.125
+kv:window=4,fold=1,comp=0:16,readers=all+coverfold@0.25

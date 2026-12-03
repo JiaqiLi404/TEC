@@ -1,0 +1,10 @@
+# Install the Transformers version for your checkpoint alongside these packages.
+torch==2.10.0
+torchvision==0.25.0
+torchcodec==0.10.0
+qwen-vl-utils==0.0.14
+accelerate==1.13.0
+numpy==2.2.6
+pyarrow==23.0.1
+av==14.2.0
+mmengine==0.10.7

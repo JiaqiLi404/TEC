@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SemVID arXiv" width="130" height="30" viewBox="0 0 130 30">
+  <title>SemVID arXiv</title>
+  <rect x=".5" y=".5" width="129" height="29" rx="7" fill="#F9EFF0" stroke="#E9C9CE"/>
+  <g transform="translate(6 4)" fill="none" stroke="#80333F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 2.5h8.6L18 7.2v12.3H4.7z M13.2 2.8v4.9h4.5 M8 11.1h6.8 M8 14.6h5.5"/></g>
+  <text x="34" y="19.7" fill="#80333F" font-size="13" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">SemVID arXiv</text>
+</svg>
