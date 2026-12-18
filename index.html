@@ -296,6 +296,97 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 @media(max-width:900px){.cite{grid-template-columns:minmax(0,1fr)}}
 pre.bib{margin:12px 0;padding:16px;background:var(--card);border-radius:14px;overflow-x:auto;font-size:13px;line-height:1.55;white-space:pre}
 
+/* phones held upright: full-screen pages, one per swipe; the script moves each section's content into them */
+.stepcap,.mprog{display:none}
+html.pager,html.pager body{height:100%;overflow:hidden}
+html.pager main{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html.pager .pg{display:block;min-height:0;padding:0;scroll-snap-align:none}
+html.pager .pg>:not(.mp){display:none}
+.mp{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:66px 16px 48px}
+.mp:not(:has(.next)){padding-bottom:22px}
+.mpi{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+html.pager .mpi>*{margin-top:0!important;margin-bottom:0!important}
+.kicker{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pinkt)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+html.pager .mprog{display:block;position:fixed;left:0;right:0;top:53px;height:3px;z-index:21;pointer-events:none}
+html.pager .mprog i{display:block;height:100%;width:var(--p,0%);background:var(--pink);transition:width .25s}
+html.pager .next{bottom:2px;min-height:40px;font-size:14px}
+html.pager h1{font-size:34px}
+html.pager h2{font-size:25px;line-height:1.1;margin:0;max-width:none}
+html.pager .mpi>p:not([class]),html.pager .head p,html.pager .copy p{font-size:15px;line-height:1.5;color:var(--muted)}
+html.pager .head{margin:0;display:grid;gap:10px}
+html.pager .head>*{margin:0}
+html.pager .small{font-size:12.5px}
+html.pager .key{font-size:12.5px;gap:4px 14px}
+html.pager .lede{font-size:16px}
+html.pager .authors{font-size:12.5px;line-height:1.45}
+html.pager .aff{font-size:12px;line-height:1.45}
+html.pager .glance{gap:14px}
+html.pager .plain{font-size:18px;line-height:1.45}
+html.pager .hero-fig{margin-left:-16px;margin-right:-16px}
+html.pager .hero-fig .key{padding:0 16px}
+html.pager #stream{height:220px}
+html.pager .two{gap:16px}
+html.pager #compress .figs{margin:4px 0 8px!important}
+html.pager #compress figure{width:min(100%,270px);margin:0 auto}
+html.pager .ccap{margin-top:6px}
+html.pager .tl h3{font-size:21px;margin-bottom:16px}
+html.pager .tl .rows{gap:16px}
+html.pager .tl .small{margin-top:14px!important}
+html.pager .seg{margin:0;gap:5px;flex-wrap:nowrap}
+html.pager .seg button{padding:0 9px;font-size:13.5px;min-height:40px}
+html.pager .board{max-width:276px}
+html.pager .big{font-size:54px}
+html.pager #share+p{flex:1;margin:0;font-size:15px;line-height:1.35}
+html.pager .stackbar{margin:0;height:14px}
+html.pager .kept{font-size:14px}
+html.pager #squeeze .mpi>h3{font-size:21px}
+html.pager #squeeze .rows{gap:16px}
+html.pager #squeeze .row{font-size:16px}
+html.pager #squeeze .row i{height:18px;border-radius:9px}
+html.pager .trio{grid-template-columns:minmax(0,1fr);gap:12px}
+html.pager .mini3{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:14px}
+html.pager .mini3>.scn{grid-row:1/3}
+html.pager .mini3 h3{font-size:17px;margin:0;align-self:end}
+html.pager .mini3 p{font-size:14px;line-height:1.4;align-self:start;margin-top:2px}
+html.pager .ms{aspect-ratio:16/10}
+html.pager .stamp{left:5px;top:5px;padding:2px 7px;font-size:11px}
+html.pager .stamp::after{inset:-4px;border-width:2px}
+html.pager .slopebox{margin:0;gap:8px}
+html.pager .slopebox h3{font-size:21px}
+html.pager .slopebox p{margin:0 0 6px}
+html.pager #slope{height:220px}
+html.pager .mpi>.tecfig{margin-left:-16px;margin-right:-16px}
+html.pager .tecfig .key{padding:0 16px;margin-top:4px}
+html.pager .tecfig figcaption{display:none}
+html.pager .steps{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+html.pager .steps li{font-size:0;padding:0;background:none}
+html.pager .steps li b{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:9px 11px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+html.pager .steps li.on b{background:var(--pink);border-color:var(--pink);color:#06222e}
+html.pager #tecplay{min-height:34px;padding:0 12px;font-size:13px}
+html.pager .stepcap{display:block;min-height:2.9em;font-size:14.5px;line-height:1.45}
+html.pager .cfwrap{width:min(100%,320px);margin:0 auto;gap:10px}
+html.pager .cfwrap figcaption{font-size:12px;margin-top:4px}
+html.pager #coverfold .rows{gap:8px}
+html.pager #coverfold .row{grid-template-columns:minmax(0,6.4em) minmax(0,1fr) 3.4em;font-size:14px}
+html.pager #coverfold .row i{grid-column:auto;grid-row:auto}
+html.pager .vrow>div{padding:10px 13px}
+html.pager .vrow b{font-size:16px}
+html.pager .vrow span{font-size:14px;line-height:1.45}
+html.pager .res{gap:18px}
+html.pager .bars{gap:10px}
+html.pager .brow,html.pager .refrow{grid-template-columns:minmax(0,5.8em) minmax(0,1fr) 7.4em;gap:8px;font-size:13.5px}
+html.pager .btrack{grid-column:auto;grid-row:auto;height:22px}
+html.pager .refrow span{grid-column:2}
+html.pager .res .key{margin-top:12px!important}
+html.pager .figs{gap:14px 18px}
+html.pager .figs b{font-size:25px}
+html.pager .figs span{font-size:13px;line-height:1.4}
+html.pager #results .wrap>.small{margin-top:12px!important}
+html.pager .cite{gap:16px}
+html.pager #cite h2{margin-bottom:8px}
+html.pager pre.bib{font-size:11.5px;margin:0}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .pg:not(.run) *,.pg:not(.run) *::before,.pg:not(.run) *::after{animation-play-state:paused!important}
 </style>
@@ -450,6 +541,7 @@ pre.bib{margin:12px 0;padding:16px;background:var(--card);border-radius:14px;ove
     <li><b>Absorb</b>The timestamp reads the dropped tokens of the last four frames.</li>
     <li><b>Delete</b>After four frames they are deleted. Memory keeps only timestamps and kept tokens.</li>
    </ul>
+   <p class="stepcap" id="stepcap" aria-hidden="true"></p>
    <button type="button" class="btn later" id="tecplay" aria-pressed="false">Pause</button>
   </div>
   <figure class="tecfig"><svg id="tecsvg" viewBox="0 0 1000 560" role="img" aria-label="Animation: a new frame is split into a pink timestamp, blue kept tokens and grey dropped tokens. All enter the model on the left. Pink and blue travel through every layer into memory; grey tokens stop halfway and wait for four frames while each new timestamp reads them through pink lines, then they are deleted."></svg><div class="key"><span><i class="k-ts"></i>timestamp</span><span><i class="k-kept"></i>kept token</span><span><i class="k-dropd"></i>dropped token</span><span><i class="k-read"></i>timestamp reads it</span></div><figcaption>One new frame per round, moving left to right through the model.</figcaption></figure>
@@ -471,6 +563,7 @@ pre.bib{margin:12px 0;padding:16px;background:var(--card);border-radius:14px;ove
     <li><b>Coverage</b>Add tokens until every token has a similar one kept.</li>
     <li><b>Fold</b>Merge each dropped token into its closest kept one.</li>
    </ul>
+   <p class="stepcap" id="cfcap" aria-hidden="true"></p>
    <div class="rows">
     <div class="row"><span>ToMe</span><i class="g" style="--w:70.8%"></i><b>42.46</b></div>
     <div class="row"><span>NovaCov</span><i class="g" style="--w:73.4%"></i><b>44.02</b></div>
@@ -660,15 +753,15 @@ heroA.draw = t => {
   if (!CW || !CH) return;
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   cx.clearRect(0, 0, CW, CH);
-  const cw = Math.max(30, Math.min(86, CW / (CW < 600 ? 10 : 13), CH / 3.3)), g = cw / 5, sp = cw * 1.3, v = sp / 1.5;
-  const gate = CW * 0.71, win = 4 * sp, ch = g * 1.4 + cw, top = Math.max(44, CH * 0.55 - ch / 2);
+  const nar = CW < 600, cw = Math.max(30, Math.min(86, CW / (nar ? 8.6 : 13), CH / 3.3)), g = cw / 5, sp = cw * 1.3, v = sp / 1.5;
+  const gate = CW * (nar ? 0.78 : 0.71), win = 4 * sp, ch = g * 1.4 + cw, top = Math.max(44, CH * 0.55 - ch / 2);
   const T = t + 30, sh = v * T;
   cx.fillStyle = C.glow; rr(gate - win, top - 22, win, ch + 44, 16); cx.fill();
   cx.strokeStyle = C.muted; cx.lineWidth = 1.5; cx.setLineDash([4, 6]);
   cx.beginPath(); cx.moveTo(gate, top - 40); cx.lineTo(gate, top + ch + 40); cx.stroke(); cx.setLineDash([]);
   cx.font = '500 13px Inter, system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillStyle = C.muted;
   const label = (ss, x0, x1, y) => { for (const s of [].concat(ss)) if (cx.measureText(s).width < x1 - x0 - 8) { cx.fillText(s, (x0 + x1) / 2, y); return; } };
-  label('new frames', gate, CW, top - 32);
+  label(['new frames', 'new'], gate, CW, top - 32);
   label(['timestamps absorb dropped tokens', 'timestamps absorb'], gate - win, gate, top - 32);
   label('memory', 0, gate - win, top - 32);
   const k0 = Math.floor((sh - CW - sp) / sp), k1 = Math.ceil((sh + sp) / sp);
@@ -864,7 +957,11 @@ tecA.draw = t => {
   if (p < 0.12) s += `<rect class="ring" x="20" y="40" width="150" height="112" rx="10" opacity="${(1 - p / 0.12).toFixed(2)}"/>`;
   tdyn.innerHTML = s;
   const st = p < 0.12 ? 0 : p < 0.2 ? 1 : p < 0.42 ? 2 : 3;
-  if (st !== tecStep) { tecStep = st; stepsEl.forEach((li, i) => li.classList.toggle('on', i === st)); }
+  if (st !== tecStep) {
+    tecStep = st;
+    stepsEl.forEach((li, i) => li.classList.toggle('on', i === st));
+    $('#stepcap').textContent = stepsEl[st].lastChild.textContent;
+  }
 };
 anims.push(tecA);
 $('#tecplay').addEventListener('click', e => {
@@ -888,7 +985,11 @@ $('#tecplay').addEventListener('click', e => {
 }
 const cfBox = $('#cfbox'), cfSteps = $$('#cfsteps li');
 let cfp = 3;
-const cfSet = p => { cfp = p; cfBox.className = 'scn cfbox p' + p; cfSteps.forEach((li, i) => li.classList.toggle('on', i === p - 1)); };
+const cfSet = p => {
+  cfp = p; cfBox.className = 'scn cfbox p' + p;
+  cfSteps.forEach((li, i) => li.classList.toggle('on', i === p - 1));
+  $('#cfcap').textContent = p ? cfSteps[p - 1].lastChild.textContent : '';
+};
 cfSet(3);
 setInterval(() => { if (!RM.matches && vis.has('coverfold')) cfSet((cfp + 1) % 4); }, 2300);
 
@@ -912,6 +1013,78 @@ copyBtn.addEventListener('click', async () => {
   catch (e) { copyBtn.textContent = 'Select the text to copy'; }
   setTimeout(() => { copyBtn.textContent = 'Copy BibTeX'; }, 2000);
 });
+
+/* phones held upright: each section becomes one or two full-screen pages, one per swipe.
+   The listed elements move into the pages; a nested list becomes one row. */
+const PAGES = {
+  top: [['.h-a > h1', '.h-a > .lede', '.h-b > .authors', '.h-b > .aff', '.h-a > .glance'], ['.h-b > .plain', '.hero-fig', ':scope > .next']],
+  compress: [[':scope > .wrap', ':scope > .next']],
+  time: [['.copy > h2', '.copy > p', '.strip'], ['.tl', ':scope > .next']],
+  squeeze: [['.head', '#seg', '#board', '#board + .key', ['#share', '#share + p'], '.stackbar', '#kept'], ['.sq h3', '.sq .rows', '.sq .rows + .small', ':scope > .next']],
+  lost: [['.head', '.trio'], ['.slopebox', ':scope > .next']],
+  tec: [['.copy > h2', '.copy > p:not(.stepcap)', '.tecfig', ['#steps', '#tecplay'], '#stepcap', ':scope > .next']],
+  coverfold: [['.copy > h2', '.cfwrap', '#cfsteps', '#cfcap', '.copy > .rows', '.copy > .small', ':scope > .next']],
+  why: [['.head', '.vrow:nth-child(-n+2)'], ['.vrow:nth-child(n+3)', ':scope > .next']],
+  results: [[':scope > .wrap']],
+  cite: [[':scope > .wrap']]
+};
+const PAGER = matchMedia('(max-width: 760px) and (orientation: portrait)');
+const mainEl = $('main'), moved = [];
+const setPages = on => {
+  if (on === root.classList.contains('pager')) return;
+  if (!on) {
+    for (const [el, ph] of moved.splice(0)) ph.replaceWith(el);
+    for (const mp of $$('.mp')) mp.remove();
+    root.classList.remove('pager');
+    return;
+  }
+  const taken = new Set();
+  for (const [id, pages] of Object.entries(PAGES)) {
+    const sec = document.getElementById(id), find = q => [...sec.querySelectorAll(q)];
+    const plan = pages.map(items => items.map(q => Array.isArray(q) ? { row: q.flatMap(find) } : find(q)));
+    sec.prepend(...plan.map((items, k) => {
+      const mp = document.createElement('div'), mpi = document.createElement('div');
+      mp.className = 'mp'; mpi.className = 'mpi'; mp.append(mpi);
+      if (k && id !== 'top') mpi.insertAdjacentHTML('beforeend', `<p class="kicker">${sec.dataset.name}</p>`);
+      for (const it of items) {
+        let box = mpi, els = it;
+        if (it.row) { box = document.createElement('div'); box.className = 'mrow'; mpi.append(box); els = it.row; }
+        for (const el of els) { if (taken.has(el)) continue; taken.add(el); const ph = document.createComment(''); el.before(ph); moved.push([el, ph]); box.append(el); }
+      }
+      return mp;
+    }));
+  }
+  root.classList.add('pager');
+};
+const prog = document.createElement('div');
+prog.className = 'mprog'; prog.innerHTML = '<i></i>';
+document.body.append(prog);
+mainEl.addEventListener('scroll', () => {
+  const m = mainEl.scrollHeight - mainEl.clientHeight;
+  prog.style.setProperty('--p', (m > 0 ? mainEl.scrollTop / m * 100 : 0).toFixed(1) + '%');
+}, { passive: true });
+const fitPages = () => {
+  if (!root.classList.contains('pager')) return;
+  const H = mainEl.clientHeight;
+  for (const mp of $$('.mp')) {
+    const mpi = mp.firstElementChild;
+    mpi.style.zoom = '';
+    let z = 1;
+    for (let i = 0; i < 4 && mp.offsetHeight > H + 1 && z > 0.72; i++) {
+      const cs = getComputedStyle(mp), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      z = Math.max(0.72, z * (H - pad) / (mp.offsetHeight - pad) - 0.005);
+      mpi.style.zoom = z.toFixed(3);
+    }
+  }
+};
+let fitT = 0;
+const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
+setPages(PAGER.matches);
+fitPages();
+PAGER.addEventListener('change', e => { setPages(e.matches); fitSoon(); });
+addEventListener('resize', () => { setPages(PAGER.matches); fitSoon(); });
+document.fonts?.ready.then(fitPages);
+if (location.hash && root.classList.contains('pager')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 requestAnimationFrame(loop);
 }

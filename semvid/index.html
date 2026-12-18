@@ -206,6 +206,76 @@ pre{overflow-x:auto;margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,C
  .scrub .head{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--mo);pointer-events:none}
  section{padding-bottom:96px}
 }
+/* phones held upright: full-screen pages, one per swipe; the script moves each section's content into them */
+.stepcap,.mprog{display:none}
+html.pager,html.pager body{height:100%;overflow:hidden}
+html.pager main{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html.pager main>section{display:block;min-height:0;padding:0}
+html.pager main>section>:not(.mp){display:none}
+.mp{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:74px 16px 48px}
+.mp:not(:has(.next)){padding-bottom:22px}
+.mp.blue{background:var(--field);color:#fff}
+.mpi{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+html.pager .mpi>*{margin-top:0!important;margin-bottom:0!important}
+.kicker{font:700 12px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--redt)}
+.yel .kicker{color:#5c4a12}.blu .kicker{color:#ffc928}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+html.pager .mprog{display:block;position:fixed;left:0;right:0;top:60px;height:3px;z-index:31;pointer-events:none}
+html.pager .mprog i{display:block;height:100%;width:var(--p,0%);background:var(--mo);transition:width .25s}
+html.pager .mp .next{position:absolute;left:0;right:0;bottom:2px;justify-content:center;margin:0;font-size:14px}
+html.pager h2{font-size:26px;margin-bottom:12px}
+html.pager .small{font-size:12.5px}
+html.pager .key{font-size:12.5px;gap:4px 12px}
+html.pager .hero h1{font-size:34px}
+html.pager .sub{font-size:15.5px}
+html.pager .mp.blue .who{color:rgba(255,255,255,.86);font-size:12.5px}
+html.pager .glance{gap:14px}
+html.pager .gh b{font-size:24px}
+html.pager .mp:not(.blue) .plain{font-size:17px;line-height:1.45;max-width:none}
+html.pager .query{font-size:14px;padding:8px 12px}
+html.pager #viewer{width:min(100%,300px)}
+html.pager .cards{gap:10px}
+html.pager .card{padding:10px 12px}
+html.pager .card p{font-size:14px;margin-bottom:6px}
+html.pager .card p b{font-size:16px}
+html.pager .card figcaption{font-size:13px;margin-top:4px}
+html.pager .cmp h3{font-size:22px;margin-bottom:16px}
+html.pager .cb{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.6em;font-size:14.5px;margin:14px 0}
+html.pager .cb i{height:32px}
+html.pager .cb b{font-size:17px}
+html.pager .cmp figcaption{margin-top:14px}
+html.pager .lead{font-size:15px;margin-bottom:12px}
+html.pager .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+html.pager .tab{min-height:40px;padding:0 8px;font-size:14px}
+html.pager .verdict{margin-top:8px;gap:6px}
+html.pager .chip{padding:6px 11px;font-size:13px;gap:8px}
+html.pager .lw{display:none}
+html.pager #ctext{font-size:14.5px;margin-top:8px;min-height:4.4em}
+html.pager #chain .small{margin-top:4px!important}
+html.pager .steps{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+html.pager .step{font-size:0;padding:0;min-height:0;border:0;background:none;width:auto}
+html.pager .step b{display:inline-block;font-size:13px;line-height:1;margin:0;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line)}
+html.pager .step.on b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+html.pager .step.on b.ob{background:var(--ob);border-color:var(--ob);color:#fff}
+html.pager .step.on b.mo{background:var(--mo);border-color:var(--mo);color:#fff}
+html.pager .step.on b.cx{background:var(--cx);border-color:var(--cx);color:#11141d}
+html.pager .stepcap{display:block;min-height:2.9em;font-size:14.5px;line-height:1.45}
+html.pager #mframe{width:min(100%,300px);align-self:center}
+html.pager .vrow{padding:12px 0 14px;gap:5px}
+html.pager .vrow h3{font-size:19px}
+html.pager .vrow p{font-size:14px}
+html.pager #results .two{gap:12px}
+html.pager .seg{margin-top:10px}
+html.pager .rg h3{font-size:17px;margin:12px 0 6px}
+html.pager .rb{margin:5px 0;font-size:14px}
+html.pager .rb i{height:20px}
+html.pager .figs{margin:0;padding:0;border:0;gap:24px}
+html.pager .figs b{font-size:32px}
+html.pager #cite .two{gap:14px}
+html.pager .links{margin:10px 0}
+html.pager .bib{padding:12px 14px}
+html.pager pre{font-size:11.5px}
+html.pager .foot{margin-top:16px;padding-top:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -312,6 +382,7 @@ pre{overflow-x:auto;margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,C
     <li><button class="step" id="s2" data-s="2"><b class="mo">Motion</b>What changes. It relays the evidence between frames.</button></li>
     <li><button class="step" id="s3" data-s="3"><b class="cx">Scene</b>A few anchors in every frame.</button></li>
    </ol>
+   <p class="stepcap" id="mstepcap" aria-hidden="true"></p>
    <p class="small">No training. No attention maps.</p>
   </div>
   <figure class="mfig">
@@ -579,8 +650,8 @@ function setMode(m){
  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===m?'true':'false'));
  drawChain();
  const W=['','low','medium','high'],lv=n=>'<span class="lv" aria-hidden="true">'+[1,2,3].map(k=>k<=n?'<i class="f"></i>':'<i></i>').join('')+'</span>';
- $('#vE').innerHTML='Evidence kept '+lv(M.ev)+'<b>'+W[M.ev]+'</b>';
- $('#vL').innerHTML='Links between frames '+lv(M.ln)+'<b>'+W[M.ln]+'</b>';
+ $('#vE').innerHTML='Evidence<span class="lw"> kept</span> '+lv(M.ev)+'<b>'+W[M.ev]+'</b>';
+ $('#vL').innerHTML='Links<span class="lw"> between frames</span> '+lv(M.ln)+'<b>'+W[M.ln]+'</b>';
  $('#ctext').textContent=M.txt;
 }
 $$('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.m)));
@@ -589,7 +660,7 @@ $('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='Arro
 /* method: tokens kept per frame, then the roles inside one frame */
 const bsvg=$('#budget'),mframe=$('#mframe'),MI=3;
 function drawBudget(){
- const BH=200,L=lay(bsvg.clientWidth||560,BH,0,480);vb(bsvg,L);
+ const BH=200,L=lay(bsvg.clientWidth||560,BH,0,root.classList.contains('pager')?0:480);vb(bsvg,L);
  let bs='';
  for(let i=0;i<F;i++){
   const R=SEM[i],stack=[...R.cx.map(()=>'var(--cx)'),...R.ob.map(()=>'var(--ob)'),...R.mo.map(()=>'var(--mo)')];
@@ -601,6 +672,7 @@ function drawBudget(){
 let step=0,auto=!RM;
 function showStep(s){
  step=s;$$('.step').forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
+ $('#mstepcap').textContent=$$('.step')[s].lastChild.textContent;
  const R=SEM[MI],show={ob:s>=1,mo:s>=2,cx:s>=3},cells=[...(show.ob?R.ob:[]),...(show.mo?R.mo:[]),...(show.cx?R.cx:[])];
  mframe.classList.remove('pr');
  mframe.innerHTML=scene(T(MI))+grid()+veil(cells)+`<g class="ol">${box(show.ob?R.ob:[],'var(--ob)')+box(show.mo?R.mo:[],'var(--mo)')+box(show.cx?R.cx:[],'var(--cx)')}</g>`+labels(MI,R,fsFor(mframe),show);
@@ -622,10 +694,59 @@ $$('.seg button').forEach(x=>x.addEventListener('click',()=>setBudget(+x.dataset
 /* copy */
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#bibtex').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy BibTeX',1800)});
 
+/* phones held upright: each section becomes one or two full-screen pages, one per swipe;
+   the listed elements move into the pages, a nested list becomes one row */
+const PAGES={
+ top:[{cls:'blue',sel:['.field>.pill','.field>h1','.field>.sub','.who','.glance']},{sel:['.field>.plain','.query','#viewer','#strip','.stage>.key']}],
+ problem:[{sel:[':scope>.wrap>h2','.cards']},{sel:['.cmp','.next']}],
+ chain:[{sel:[':scope>.wrap']}],
+ method:[{sel:['.two>div>h2','#steps','#mstepcap','#budget','#mframe','.mfig>figcaption','.two>div>.small','.next']}],
+ edge:[{sel:[':scope>.wrap>h2','.vrow:nth-child(-n+2)']},{sel:['.vrow:nth-child(n+3)','.next']}],
+ results:[{sel:['.wrap.two']},{sel:['.figs','.next']}],
+ cite:[{sel:[':scope>.wrap']}]
+};
+const PAGER=matchMedia('(max-width: 760px) and (orientation: portrait)'),root=document.documentElement,mainEl=$('main'),moved=[];
+const NAMES={};$$('#track a').forEach(a=>{NAMES[a.getAttribute('href').slice(1)]=a.textContent});
+function setPages(on){
+ if(on===root.classList.contains('pager'))return;
+ if(!on){for(const [el,ph] of moved.splice(0))ph.replaceWith(el);$$('.mp').forEach(m=>m.remove());root.classList.remove('pager');return}
+ const taken=new Set();
+ for(const [id,pages] of Object.entries(PAGES)){
+  const sec=document.getElementById(id),find=q=>[...sec.querySelectorAll(q)];
+  const plan=pages.map(p=>({cls:p.cls,items:p.sel.map(q=>Array.isArray(q)?{row:q.flatMap(find)}:find(q))}));
+  sec.prepend(...plan.map((p,k)=>{
+   const mp=document.createElement('div'),mpi=document.createElement('div');
+   mp.className='mp'+(p.cls?' '+p.cls:'');mpi.className='mpi';mp.append(mpi);
+   if(k&&id!=='top')mpi.insertAdjacentHTML('beforeend',`<p class="kicker">${NAMES[id]}</p>`);
+   for(const it of p.items){
+    let box=mpi,els=it;
+    if(it.row){box=document.createElement('div');box.className='mrow';mpi.append(box);els=it.row}
+    for(const el of els){if(taken.has(el))continue;taken.add(el);const ph=document.createComment('');el.before(ph);moved.push([el,ph]);box.append(el)}
+   }
+   return mp;
+  }));
+ }
+ root.classList.add('pager');
+}
+/* shrink a page's content when a short screen cannot hold it */
+function fitPages(){
+ if(!root.classList.contains('pager'))return;
+ const H=mainEl.clientHeight;
+ for(const mp of $$('.mp')){
+  const mpi=mp.firstElementChild;mpi.style.zoom='';let z=1;
+  for(let i=0;i<4&&mp.offsetHeight>H+1&&z>.72;i++){const cs=getComputedStyle(mp),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);z=Math.max(.72,z*(H-pad)/(mp.offsetHeight-pad)-.005);mpi.style.zoom=z.toFixed(3)}
+ }
+}
+const prog=document.createElement('div');prog.className='mprog';prog.innerHTML='<i></i>';document.body.append(prog);
+mainEl.addEventListener('scroll',()=>{const m=mainEl.scrollHeight-mainEl.clientHeight;prog.style.setProperty('--p',(m>0?mainEl.scrollTop/m*100:0).toFixed(1)+'%')},{passive:true});
+setPages(PAGER.matches);
+
 /* first draw */
 drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);setMode('sem');drawBudget();showStep(RM?3:0);
 if(RM){cur=F;applyHero();showViewer(4,true)}else{showViewer(0,false);heroStep()}
 setInterval(()=>{if(auto&&!document.hidden&&$('#method').classList.contains('run'))showStep((step+1)%4)},2800);
+fitPages();document.fonts?.ready.then(fitPages);
+if(location.hash&&root.classList.contains('pager'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 /* visibility, chapter timeline */
 const secs=$$('main section'),clips=$$('#track a'),head=$('#head');
@@ -644,7 +765,9 @@ scrub();
 
 /* redraw on resize */
 let rt=0;
-addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);drawChain();drawBudget();if(cur>=0&&cur<F)showViewer(cur,curPr);showStep(step);scrub()},150)});
+function redraw(){drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);drawChain();drawBudget();if(cur>=0&&cur<F)showViewer(cur,curPr);showStep(step);scrub();fitPages()}
+addEventListener('resize',()=>{setPages(PAGER.matches);clearTimeout(rt);rt=setTimeout(redraw,150)});
+PAGER.addEventListener('change',e=>{setPages(e.matches);clearTimeout(rt);rt=setTimeout(redraw,60)});
 }
 </script>
 </body>
