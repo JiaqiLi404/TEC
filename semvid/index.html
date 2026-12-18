@@ -1,301 +1,651 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="SemVID is a training-free visual token pruning method that preserves semantic evidence chains for video temporal grounding.">
-  <meta property="og:title" content="Open Visual-Pruning Suite (SemVID)">
-  <meta property="og:description" content="Keeping the Evidence Chain for efficient video temporal grounding.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jiaqili404.github.io/TEC/semvid/">
-  <meta property="og:image" content="https://jiaqili404.github.io/TEC/semvid/assets/overview-motivation.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>SemVID — Keeping the Evidence Chain</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemVID: Keeping the Evidence Chain</title>
+<meta name="description" content="SemVID prunes the visual tokens of a video LLM for temporal grounding without training. It keeps both the evidence and the links between frames, so 1 token in 8 still finds when an event happens.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding">
+<meta property="og:description" content="SemVID prunes the visual tokens of a video LLM for temporal grounding without training. It keeps both the evidence and the links between frames, so 1 token in 8 still finds when an event happens.">
+<meta property="og:url" content="https://jiaqili404.github.io/TEC/semvid/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131417);--ink:light-dark(#11141d,#eef0f4);--muted:light-dark(#4b5266,#aeb3bf);
+--line:light-dark(#e1e4ec,#2c2f38);--card:light-dark(#f3f5fa,#1c1e24);
+--field:light-dark(#1d3db8,#1b2d92);--yf:light-dark(#ffc928,#d6a617);
+--bluet:light-dark(#1d3db8,#9fb0ff);--redt:light-dark(#c4260f,#ff8f80);--yelt:light-dark(#835d00,#ffd75a);
+--ob:#4f7dff;--mo:#ff4a36;--cx:#ffc928;--dim:light-dark(#c9cdd8,#454a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+p,figure{margin:0}
+a{color:inherit}
+svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ob);outline-offset:2px}
+q{quotes:none}
+.small{font-size:13px;color:var(--muted)}
+.ob{color:var(--bluet)}.mo{color:var(--redt)}.cx{color:var(--yelt)}
+
+/* header */
+.bar{position:fixed;inset:0 0 auto;z-index:30;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;font:800 21px/1 Archivo,system-ui,sans-serif}
+.mark{width:46px;height:15px}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:15px;background:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:480px){.bar .btn{padding:0 13px}.bar .cite{display:none}}
+
+/* sections */
+section{position:relative;padding:84px max(5vw,16px) 64px}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
+.lead{max-width:60ch;font-size:17px;margin-bottom:18px}
+.next{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:20px;font-weight:600;text-decoration:none;color:var(--muted)}
+.next::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.next:hover{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+#method .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.two,#method .two{grid-template-columns:minmax(0,1fr)}}
+.yel{background:var(--yf);color:#11141d}
+.yel .small,.yel .next{color:#3a3423}
+.yel .next:hover{color:#11141d}
+.blu{background:var(--field);color:#fff}
+.blu .small,.blu .next{color:rgba(255,255,255,.82)}
+.blu .next:hover{color:#fff}
+@media(min-width:1000px) and (min-height:640px){
+ html{scroll-snap-type:y mandatory}
+ section{min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding-bottom:84px}
+}
+
+/* legends */
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;font-style:normal;flex:none}
+.key .o{border:2.5px solid var(--ob)}.key .m{border:2.5px solid var(--mo)}.key .c{border:2.5px solid var(--cx)}
+.key .kk{border:2.5px solid var(--ink);background:#d9cfbd}.key .kd{background:#3a3f4e}
+.key .kl{width:20px;height:0;border-top:2.5px solid var(--ink);border-radius:0}
+.key .kb{width:auto;height:auto;font-weight:700}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);padding:60px 0 0}
+@media(min-width:1000px) and (min-height:640px){.hero{display:grid;padding-bottom:44px}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.field{background:var(--field);color:#fff;padding:clamp(28px,4vw,56px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.pill{align-self:flex-start;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:#ffc928;color:#11141d}
+.hero h1{font-size:clamp(36px,4.2vw,52px)}
+.sub{font-size:clamp(17px,1.4vw,19px);font-weight:500;max-width:40ch;color:rgba(255,255,255,.92)}
+.plain{max-width:44ch;font-size:17px}
+.glance{display:grid;gap:14px;margin-top:4px;max-width:520px}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:14px;margin-bottom:6px}
+.gh b{font:800 28px/1 Archivo,system-ui,sans-serif;color:#ffc928;white-space:nowrap}
+.gr{display:grid;grid-template-columns:6.2em minmax(0,1fr) 5.6em;align-items:center;gap:8px;font-size:13px;margin-bottom:5px}
+.gr span{white-space:nowrap}
+.gr i{height:14px;border-radius:4px;background:rgba(255,255,255,.32);width:var(--w)}
+.gr.o i{background:#ffc928}
+.gr.o span,.gr.o b{color:#ffe08a}
+.gr b{text-align:right;white-space:nowrap;font-weight:600}
+.gnote{font-size:13px;color:rgba(255,255,255,.82)}
+.stage{padding:clamp(20px,3vw,40px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.query{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px;background:var(--card)}
+.query span{font-weight:700;color:var(--bluet)}
+.ans{margin-left:auto;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .4s}
+.ans.on{opacity:1}
+#viewer{width:100%;max-width:460px;height:auto;align-self:center;border-radius:10px;overflow:hidden}
+.strip{width:100%;height:auto;overflow:visible}
+.strip text{font-family:Inter,system-ui,sans-serif}
+.span{opacity:0;transition:opacity .5s}
+.span.on{opacity:1}
+.who{font-size:14px;color:var(--muted)}
+.who p+p{margin-top:4px}
+sup{font-size:.72em}
+
+/* film-strip pieces */
+.veil{opacity:0;transition:opacity .45s}
+.pr .veil{opacity:.62}
+.ol,.lbl{opacity:0;transition:opacity .3s .25s}
+.pr .ol,.pr .lbl{opacity:1}
+.fr{transition:opacity .3s}
+.hold .fr{opacity:.45}
+.hold .fr.seen{opacity:1}
+.lk path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s;vector-effect:non-scaling-stroke}
+.lk.on path{stroke-dashoffset:0}
+.bk path{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ph{fill:none;stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+
+/* problem */
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;gap:12px}
+.card{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.6);border:1.5px solid rgba(17,20,29,.12)}
+.card p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:15px;margin-bottom:10px}
+.card p b{font:800 18px/1.1 Archivo,system-ui,sans-serif}
+.card p em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
+.card>svg{width:100%;height:auto}
+.card figcaption{margin-top:8px;font-size:14px;font-weight:600}
+.cmp h3{font-size:20px;margin-bottom:12px}
+.cb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.cb i{height:26px;border-radius:6px;background:#11141d;width:var(--w)}
+.cb.g i{background:#d9271a}
+.cb b{text-align:right;font-weight:700}
+
+/* chain */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:15px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chainfig>svg{width:100%;height:auto;overflow:visible;margin-bottom:10px}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;font-size:14px;background:var(--card);border:1.5px solid var(--line)}
+.chip b{font-weight:700}
+.lv{display:inline-flex;gap:3px}.lv i{width:9px;height:14px;border-radius:2px;background:var(--dim)}.lv i.f{background:var(--ink)}
+#ctext{margin-top:10px;max-width:70ch;font-size:16px}
+
+/* method */
+.steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.step{display:block;width:100%;min-height:44px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid transparent;background:none;cursor:pointer;font-size:16px;line-height:1.45}
+.step.on{background:var(--card);border-color:var(--line)}
+.step b{font-weight:700;margin-right:8px}
+.mfig{display:grid;gap:12px}
+.mfig>svg{width:100%;height:auto}
+#mframe{max-width:500px;justify-self:center;border-radius:10px;overflow:hidden}
+.tk{opacity:0;transform:scaleY(.2);transform-box:fill-box;transform-origin:bottom;transition:opacity .3s,transform .3s}
+.on .tk{opacity:1;transform:none}
+
+/* advantages */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+@media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vrow{display:grid;gap:6px;align-content:start;padding:16px 0 20px;border-top:1px solid rgba(255,255,255,.28)}
+.vrow h3{font-size:22px}
+.mb{display:grid;grid-template-columns:7.4em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px}
+.mb i{height:12px;border-radius:3px;background:rgba(255,255,255,.35);width:var(--w)}
+.mb.me i{background:#ffc928}
+.mb.me span,.mb.me b{color:#ffe08a;font-weight:700}
+.mb b{text-align:right;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+.tags .me{background:#ffc928;color:#11141d}
+
+/* results */
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin-top:6px}
+.seg button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rg h3{font-size:19px;margin:16px 0 8px}
+.rg:first-child h3{margin-top:0}
+.rb{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.rb i{height:24px;border-radius:5px;background:var(--dim);width:var(--w);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rb.me i{background:var(--ob)}
+.rb.me span,.rb.me b{color:var(--bluet);font-weight:700}
+.rb b{text-align:right;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,48px);margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:640px){.figs{grid-template-columns:minmax(0,1fr)}}
+.figs b{display:block;font:800 30px/1.05 Archivo,system-ui,sans-serif;margin-bottom:6px}
+.figs span{font-size:14px;color:var(--muted)}
+
+/* cite */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+.bib{background:var(--card);border-radius:14px;padding:16px 18px;border:1.5px solid var(--line)}
+.bibh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+pre{overflow-x:auto;margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* chapter timeline */
+.scrub{display:none}
+@media(min-width:900px){
+ .scrub{display:block;position:fixed;inset:auto 0 0;z-index:30;height:44px;background:var(--bg);border-top:1px solid var(--line)}
+ .scrub .track{position:relative;display:flex;height:100%}
+ .scrub a{flex:1;display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--muted);text-decoration:none;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden}
+ .scrub a:first-child{border-left:0}
+ .scrub a.on{color:var(--ink);background:var(--card);font-weight:600}
+ .scrub .head{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--mo);pointer-events:none}
+ section{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d6"/><stop offset="1" stop-color="#e0d2bc"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c1ee"/><stop offset="1" stop-color="#d3ebf8"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb8f63"/><stop offset="1" stop-color="#99704a"/></linearGradient>
+</defs></svg>
 
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="SemVID home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>SemVID</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#analysis">Analysis</a>
-        <a href="#citation">Citation</a>
-        <a class="nav-code" href="https://github.com/JiaqiLi404/SemVID">Code <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
-  </header>
+<header class="bar">
+ <a class="brand" href="#top" aria-label="SemVID, back to top"><svg class="mark" viewBox="0 0 64 20" aria-hidden="true"><path d="M8 10H56" stroke="currentColor" stroke-width="2.5"/><rect x="1" y="3" width="14" height="14" rx="3" fill="#4f7dff"/><rect x="25" y="3" width="14" height="14" rx="3" fill="#ff4a36"/><rect x="49" y="3" width="14" height="14" rx="3" fill="#ffc928"/></svg>SemVID</a>
+ <nav class="acts" aria-label="Paper and code"><a class="btn" href="https://arxiv.org/abs/2603.05663">Paper</a><a class="btn" href="https://github.com/JiaqiLi404/TEC/blob/main/SemVID.md">Code</a><a class="btn solid cite" href="#cite">Cite</a></nav>
+</header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="eyebrow"><span>ECCV 2026</span> Open Visual-Pruning Suite</div>
-        <h1>Keeping the <em>Evidence Chain</em></h1>
-        <p class="hero-subtitle">Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding</p>
+<main>
+<section id="top" class="hero">
+ <div class="field">
+  <p class="pill">ECCV 2026</p>
+  <h1>Keeping the Evidence Chain</h1>
+  <p class="sub">Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding</p>
+  <p class="plain">SemVID keeps 1 in 8 visual tokens and still finds <em>when</em> an event happens. No training.</p>
+  <div class="glance">
+   <div>
+    <p class="gh"><b>5.8× faster</b><span>time to the first answer token</span></p>
+    <div class="gr"><span>every token</span><i style="--w:100%"></i><b>1,263.4 ms</b></div>
+    <div class="gr o"><span>SemVID</span><i style="--w:17.2%"></i><b>217.7 ms</b></div>
+   </div>
+   <div>
+    <p class="gh"><b>95.4% kept</b><span>grounding accuracy (mIoU)</span></p>
+    <div class="gr"><span>every token</span><i style="--w:100%"></i><b>40.33</b></div>
+    <div class="gr o"><span>SemVID</span><i style="--w:95.4%"></i><b>38.49</b></div>
+   </div>
+   <p class="gnote">Qwen3-VL-4B on ActivityNet Captions.</p>
+  </div>
+ </div>
+ <div class="stage">
+  <div class="query"><span>Find</span><q>The person takes a bag from the cabinet.</q><b class="ans" id="ans">0:01 – 0:06</b></div>
+  <svg id="viewer" viewBox="0 0 160 100" role="img" aria-label="One video frame cut into a grid of tokens. Most tokens are dimmed; the kept ones are outlined: the bag and the cabinet in blue, the moving hand in red, the window in yellow."></svg>
+  <svg id="strip" class="strip" role="img" aria-label="Eight frames of the clip. Each keeps a few outlined tokens, lines join the kept tokens of neighbouring frames, and a bracket marks the start and end of the moment."></svg>
+  <div class="key"><span><i class="o"></i>object</span><span><i class="m"></i>motion</span><span><i class="c"></i>scene</span><span><i class="kd"></i>dropped</span><span><i class="kl"></i>link between frames</span><span>drawn example</span></div>
+  <div class="who">
+   <p>Jiaqi Li<sup>1</sup>, Shuntian Zheng<sup>1</sup>, Yixian Shen<sup>2</sup>, Jia-Hong Huang<sup>2,3</sup>, Xiaoman Lu<sup>1</sup>, Minzhe Ni<sup>1</sup>, Yu Guan<sup>1</sup></p>
+   <p><sup>1</sup>University of Warwick &nbsp; <sup>2</sup>University of Amsterdam &nbsp; <sup>3</sup>Amazon AGI</p>
+  </div>
+ </div>
+</section>
 
-        <p class="authors">
-          <span>Jiaqi Li<sup>1</sup></span>
-          <span>Shuntian Zheng<sup>1</sup></span>
-          <span>Yixian Shen<sup>2</sup></span>
-          <span>Jia-Hong Huang<sup>2</sup></span>
-          <span>Xiaoman Lu<sup>1</sup></span>
-          <span>Minzhe Ni<sup>1</sup></span>
-          <span>Yu Guan<sup>1</sup></span>
-        </p>
-        <p class="affiliations"><sup>1</sup> University of Warwick &nbsp;&nbsp; <sup>2</sup> University of Amsterdam</p>
+<section id="problem" class="yel">
+ <div class="wrap">
+  <h2>Pruners built for questions lose the moment</h2>
+  <div class="pgrid">
+   <div class="cards">
+    <figure class="card">
+     <p><b>Question</b><span>What does the person take out?</span><em>A bag</em></p>
+     <svg id="miniqa" role="img" aria-label="Eight frames; only the frame with the bag in the hand is highlighted."></svg>
+     <figcaption>One frame is enough.</figcaption>
+    </figure>
+    <figure class="card">
+     <p><b>Grounding</b><span>When does the person take the bag out?</span><em>0:01 – 0:06</em></p>
+     <svg id="minivtg" role="img" aria-label="Eight frames; frames two to seven are highlighted as one span."></svg>
+     <figcaption>Needs every frame from start to end.</figcaption>
+    </figure>
+   </div>
+   <figure class="cmp">
+    <h3>Same pruner, same model, about 1 in 4 tokens kept</h3>
+    <div class="cb"><span>Question answering</span><i style="--w:93.3%"></i><b>93.3%</b></div>
+    <div class="cb g"><span>Grounding</span><i style="--w:73.8%"></i><b>73.8%</b></div>
+    <figcaption class="small">Accuracy kept vs. every token. FastVID on Qwen2.5-VL-7B: Video-MME for questions, Charades-STA for grounding.</figcaption>
+   </figure>
+  </div>
+  <a class="next" href="#chain">Why?</a>
+ </div>
+</section>
 
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://arxiv.org/abs/2603.05663">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>
-            Paper
-          </a>
-          <a class="button button-secondary" href="https://github.com/JiaqiLi404/SemVID">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 6l-4 12"/></svg>
-            Code
-          </a>
-          <a class="button button-ghost" href="#citation">BibTeX</a>
-        </div>
+<section id="chain">
+ <div class="wrap">
+  <h2>Grounding needs an evidence chain</h2>
+  <p class="lead">Two things must survive pruning: the <b>evidence</b> and the <b>links</b> between frames.</p>
+  <div class="tabs" role="tablist" aria-label="Pruning strategy">
+   <button class="tab" role="tab" id="t-merge" data-m="merge" aria-selected="false">Merge similar</button>
+   <button class="tab" role="tab" id="t-sal" data-m="sal" aria-selected="false">Keep salient</button>
+   <button class="tab" role="tab" id="t-match" data-m="match" aria-selected="false">Match the sentence</button>
+   <button class="tab" role="tab" id="t-sem" data-m="sem" aria-selected="true">SemVID</button>
+  </div>
+  <figure class="chainfig">
+   <svg id="chainsvg" class="strip" role="img" aria-label="Eight frames pruned by the selected strategy, with links or breaks between neighbouring frames."></svg>
+   <div class="key"><span><i class="kk"></i>kept token</span><span><i class="kd"></i>dropped</span><span><i class="kl"></i>link to the next frame</span><span><i class="kb">×</i>no link</span></div>
+   <div class="verdict"><span class="chip" id="vE"></span><span class="chip" id="vL"></span></div>
+   <figcaption id="ctext"></figcaption>
+  </figure>
+  <p class="small" style="margin-top:10px">Levels as in the paper's Fig. 1(b). Drawn example.</p>
+  <a class="next" href="#method">How SemVID keeps both</a>
+ </div>
+</section>
 
-        <div class="headline-stats" aria-label="Headline results">
-          <div><strong>95.4%</strong><span>accuracy retained</span></div>
-          <div><strong>5.8×</strong><span>prefill speedup</span></div>
-          <div><strong>8.7%</strong><span>of original FLOPs</span></div>
-        </div>
-      </div>
-    </section>
+<section id="method">
+ <div class="wrap two">
+  <div>
+   <h2>Allocate by meaning, keep by role</h2>
+   <ol class="steps" id="steps">
+    <li><button class="step on" id="s0" data-s="0"><b>Budget</b>More tokens where the sentence matches or the scene changes. No frame left empty.</button></li>
+    <li><button class="step" id="s1" data-s="1"><b class="ob">Objects</b>What the sentence names, without duplicates.</button></li>
+    <li><button class="step" id="s2" data-s="2"><b class="mo">Motion</b>What changes. It relays the evidence between frames.</button></li>
+    <li><button class="step" id="s3" data-s="3"><b class="cx">Scene</b>A few anchors in every frame.</button></li>
+   </ol>
+   <p class="small">No training. No attention maps.</p>
+  </div>
+  <figure class="mfig">
+   <svg id="budget" class="strip" role="img" aria-label="Eight frames with a stack of kept tokens above each; frames around the event keep more."></svg>
+   <svg id="mframe" viewBox="0 0 160 100" role="img" aria-label="One frame with its kept tokens outlined by role."></svg>
+   <figcaption class="small">Top: tokens kept per frame, coloured by role. Bottom: the roles in one frame. Drawn example.</figcaption>
+  </figure>
+ </div>
+ <div class="wrap"><a class="next" href="#edge">What it enables</a></div>
+</section>
 
-    <section class="section teaser-section" id="overview">
-      <div class="container">
-        <div class="section-heading centered">
-          <p class="kicker">The central observation</p>
-          <h2>Temporal grounding is not frame-level retrieval.</h2>
-          <p>A model must preserve boundary cues and connect evidence across time. A few highly relevant glimpses are not enough.</p>
-        </div>
+<section id="edge" class="blu">
+ <div class="wrap">
+  <h2>What other pruners can't do</h2>
+  <div class="vs">
+   <div class="vrow">
+    <h3>Sharp boundaries</h3>
+    <p>Strict matches stay close to the full model.</p>
+    <div class="mb"><span>every token</span><i style="--w:100%"></i><b>23.74</b></div>
+    <div class="mb me"><span>SemVID</span><i style="--w:93.4%"></i><b>22.18</b></div>
+    <div class="mb"><span>FastVID</span><i style="--w:72.9%"></i><b>17.30</b></div>
+    <div class="mb"><span>VisionZip</span><i style="--w:40.4%"></i><b>9.58</b></div>
+    <p class="small">Recall at 70% overlap. ActivityNet Captions, Qwen3-VL-4B, 1 in 8 tokens.</p>
+   </div>
+   <div class="vrow">
+    <h3>Long videos fit</h3>
+    <p>No attention maps, so long videos fit in memory.</p>
+    <div class="tags"><span>FastV: out of memory</span><span>VScan: out of memory</span><span class="me">SemVID: 33 ms to pick tokens</span></div>
+    <p class="small">Out of memory on Qwen2.5-VL-7B; time on Qwen3-VL-4B.</p>
+   </div>
+   <div class="vrow">
+    <h3>Plugs into other pruners</h3>
+    <p>Our frame budgets alone lift FastVID.</p>
+    <div class="mb"><span>FastVID</span><i style="--w:64.2%"></i><b>64.2%</b></div>
+    <div class="mb me"><span>+ our budget</span><i style="--w:87.2%"></i><b>87.2%</b></div>
+    <p class="small">Accuracy kept. Charades-STA, Qwen3-VL-4B, 1 in 8 tokens.</p>
+   </div>
+   <div class="vrow">
+    <h3>No training</h3>
+    <p>Runs on frozen models, for grounding and video QA.</p>
+    <div class="tags"><span>Qwen3-VL-4B</span><span>Qwen3-VL-8B</span><span>Qwen2.5-VL-7B</span><span>LLaVA-OneVision-7B</span></div>
+   </div>
+  </div>
+  <a class="next" href="#results">Results</a>
+ </div>
+</section>
 
-        <figure class="paper-figure featured-figure reveal">
-          <img src="assets/overview-motivation.png" width="2800" height="1457" alt="Paper motivation figure comparing VideoQA and video temporal grounding token pruning objectives.">
-          <figcaption>Existing pruning objectives optimize visual redundancy, saliency, or local query relevance. SemVID instead preserves the evidence needed to localize an event and the temporal routes that connect it.</figcaption>
-        </figure>
+<section id="results">
+ <div class="wrap two">
+  <div>
+   <h2>Most accuracy kept, at both budgets</h2>
+   <div class="seg" role="group" aria-label="Tokens kept"><button id="b8" data-b="8" aria-pressed="true">1 token in 8</button><button id="b4" data-b="4" aria-pressed="false">1 token in 4</button></div>
+  </div>
+  <div id="rbars"></div>
+ </div>
+ <div class="wrap">
+  <div class="figs">
+   <div><b>8.7%</b><span>of the compute, at 1 in 8</span></div>
+   <div><b>92.6% · 88.1%</b><span>kept on Qwen3-VL-8B at 1 in 8 (ActivityNet · Charades)</span></div>
+   <div><b>99.7% · 99.4%</b><span>video QA kept at 1 in 4 (LongVideoBench · Video-MME, LLaVA-OneVision-7B)</span></div>
+  </div>
+  <a class="next" href="#cite">Paper and code</a>
+ </div>
+</section>
 
-        <div class="problem-grid">
-          <article class="problem-card reveal">
-            <span class="card-index">01</span>
-            <h3>Redundancy can erase boundaries</h3>
-            <p>Visually similar frames may contain brief onset or offset cues that determine the correct temporal window.</p>
-          </article>
-          <article class="problem-card reveal">
-            <span class="card-index">02</span>
-            <h3>Saliency creates empty gaps</h3>
-            <p>Concentrating tokens in a few frames breaks long-range routing through the video sequence.</p>
-          </article>
-          <article class="problem-card reveal">
-            <span class="card-index">03</span>
-            <h3>Relevance can fragment evidence</h3>
-            <p>Repeatedly selecting local query matches produces isolated glimpses instead of a connected event trace.</p>
-          </article>
-        </div>
+<section id="cite">
+ <div class="wrap two">
+  <div>
+   <h2>Paper and code</h2>
+   <div class="links">
+    <a class="btn solid" href="https://arxiv.org/abs/2603.05663">Paper (arXiv)</a>
+    <a class="btn" href="https://link.springer.com/chapter/10.1007/978-3-032-37095-2_30">ECCV proceedings</a>
+    <a class="btn" href="https://github.com/JiaqiLi404/TEC/blob/main/SemVID.md">Code</a>
+   </div>
+   <p class="small">Follow-up: <a href="https://jiaqili404.github.io/TEC/">TEC</a>, token compression for streaming video LLMs.</p>
+  </div>
+  <div class="bib">
+   <div class="bibh"><b>BibTeX</b><button class="btn" id="copy" type="button">Copy BibTeX</button></div>
+<pre id="bibtex">@inproceedings{li2026keeping,
+  title={Keeping the evidence chain: Semantic evidence allocation for training-free token pruning in video temporal grounding},
+  author={Li, Jiaqi and Zheng, Shuntian and Shen, Yixian and Huang, Jia-Hong and Lu, Xiaoman and Ni, Minzhe and Guan, Yu},
+  booktitle={European Conference on Computer Vision},
+  pages={549--567},
+  year={2026},
+  organization={Springer}
+}</pre>
+  </div>
+ </div>
+ <div class="wrap foot small"><span>SemVID · ECCV 2026</span><span>Code under Apache 2.0</span></div>
+</section>
+</main>
 
-        <div class="principles">
-          <article class="principle-card retention reveal">
-            <div class="metric-icon" aria-hidden="true">ER</div>
-            <div>
-              <p class="kicker">Principle one</p>
-              <h3>Evidence Retention</h3>
-              <p>Preserve the query-critical landing distribution of the full-token model, especially around temporal boundaries.</p>
-            </div>
-          </article>
-          <article class="principle-card connectivity reveal">
-            <div class="metric-icon" aria-hidden="true">CS</div>
-            <div>
-              <p class="kicker">Principle two</p>
-              <h3>Connectivity Strength</h3>
-              <p>Maintain adjacent-frame attention routes among retained tokens so distant evidence can still be aggregated.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+<nav class="scrub" aria-label="Sections"><div class="track" id="track">
+ <a href="#top">Start</a><a href="#problem">Problem</a><a href="#chain">Evidence chain</a><a href="#method">Method</a><a href="#edge">Advantages</a><a href="#results">Results</a><a href="#cite">Cite</a><i class="head" id="head" aria-hidden="true"></i>
+</div></nav>
 
-    <section class="section method-section" id="method">
-      <div class="container">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="kicker">Method</p>
-            <h2>Allocate by meaning.<br>Retain by role.</h2>
-          </div>
-          <p>SemVID is training-free. It first distributes the token budget across frames using query evidence and inter-frame variation, then retains complementary object, motion, and context tokens.</p>
-        </div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+const F=8,FW=160,FH=100,GX=40,T=i=>i/(F-1),f1=v=>(+v).toFixed(1);
 
-        <figure class="paper-figure dark-frame reveal">
-          <img loading="lazy" src="assets/methodology.png" width="2800" height="1575" alt="Overview of SemVID frame-level budget allocation and role-aware token selection.">
-          <figcaption>SemVID builds a compact but continuous representation: query-aligned objects anchor the event, motion tokens relay changes, and context tokens prevent temporal gaps.</figcaption>
-        </figure>
+/* eight frames in one row when there is room, otherwise two rows of four */
+function lay(w,top=0,bot=0,bp=560,mm){
+ const cols=w<bp?4:8,rows=F/cols,band=top+FH+bot,gap=24,m=mm!==undefined?mm:(rows>1?GX:6);
+ return {cols,rows,m,R:i=>Math.floor(i/cols),X:i=>(i%cols)*(FW+GX),Y:i=>Math.floor(i/cols)*(band+gap)+top,W:cols*FW+(cols-1)*GX,H:rows*band+(rows-1)*gap};
+}
+const vb=(svg,L,pt=6,pb=6)=>svg.setAttribute('viewBox',`${-L.m} ${-pt} ${L.W+2*L.m} ${L.H+pt+pb}`);
 
-        <div class="role-grid">
-          <article class="role-card object reveal">
-            <span class="role-dot"></span>
-            <p class="role-label">Object tokens</p>
-            <h3>Keep discriminative evidence</h3>
-            <p>Query-to-patch similarity locates relevant objects; maximal marginal relevance avoids spending the budget on near-duplicates.</p>
-          </article>
-          <article class="role-card motion reveal">
-            <span class="role-dot"></span>
-            <p class="role-label">Motion tokens</p>
-            <h3>Carry temporal change</h3>
-            <p>Local feature differences reveal changing regions, while query-aware filtering keeps the changes useful to the event.</p>
-          </article>
-          <article class="role-card context reveal">
-            <span class="role-dot"></span>
-            <p class="role-label">Context tokens</p>
-            <h3>Bridge the sequence</h3>
-            <p>Per-frame prototypes and saliency anchors maintain a minimum evidence path through otherwise low-budget frames.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+/* the drawn clip: a hand opens a cabinet and takes out a red bag */
+function pose(t){
+ let hx;
+ if(t<.05)hx=178;else if(t<.28)hx=lerp(178,121,ease((t-.05)/.23));else if(t<.4)hx=121;
+ else if(t<.5)hx=lerp(121,101,ease((t-.4)/.1));else if(t<.58)hx=101;else hx=lerp(101,142,ease(clamp((t-.58)/.28,0,1)));
+ const door=clamp((t-.28)/.12,0,1),held=t>=.55;
+ return {hx,door,held,bx:held?hx-8:95,by:held?63:60};
+}
+function bag(x,y){return `<g transform="translate(${f1(x)} ${y})"><path d="M4 2q4-7 8 0" fill="none" stroke="#7d1a12" stroke-width="1.6"/><rect y="2" width="16" height="12" rx="2.5" fill="#d9372b"/><rect x="11" y="2" width="5" height="12" rx="2" fill="#a92419"/><rect y="2" width="16" height="2" rx="1" fill="#f06a5a"/></g>`}
+function arm(x){return `<rect x="${f1(x)}" y="54.5" width="${f1(182-x)}" height="10" rx="5" fill="#e7b28c"/><rect x="${f1(x+2)}" y="60.5" width="${f1(180-x)}" height="4" rx="2" fill="#c98d67"/><rect x="${f1(x+20)}" y="52" width="44" height="15" rx="4" fill="#40506a"/><rect x="${f1(x+20)}" y="52" width="44" height="3" rx="1.5" fill="#56698a"/><circle cx="${f1(x)}" cy="59.5" r="6.2" fill="#e7b28c"/><ellipse cx="${f1(x-1)}" cy="55" rx="2.2" ry="3" fill="#efc09d"/>`}
+function scene(t){
+ const p=pose(t),dl=89+24*p.door;
+ let s='<rect width="160" height="80" fill="url(#gW)"/><rect x="12" y="10" width="34" height="30" rx="2" fill="#f6f1e6"/><rect x="15" y="13" width="28" height="24" fill="url(#gS)"/><path d="M29 13v24M15 25h28" stroke="#f6f1e6" stroke-width="2"/><rect y="78" width="160" height="22" fill="url(#gF)"/><rect y="77" width="160" height="2.5" fill="#e6dbc8"/>'
+  +'<ellipse cx="25" cy="89.5" rx="9" ry="1.8" fill="#2a1a10" opacity=".16"/><path d="M25 77c-7-6-10-14-5-21 1 7 4 12 5 21zM25 77c5-7 11-12 10-21-6 5-8 12-10 21zM25 77c-1-9 0-15 3-20 1 6 1 13-3 20z" fill="#3e8f57"/><path d="M19 77h12l-2 12h-8z" fill="#c8693e"/><path d="M19 77h12v2H19z" fill="#e08355"/>'
+  +'<ellipse cx="89" cy="88.5" rx="36" ry="2.6" fill="#2a1a10" opacity=".18"/><rect x="58" y="34" width="62" height="54" rx="2" fill="#a8703f"/><rect x="58" y="34" width="62" height="4" rx="1.5" fill="#d29a66"/><rect x="117" y="38" width="3" height="50" fill="#8d5a32"/><rect x="61" y="42" width="56" height="43" fill="#6e4424"/>'
+  +'<rect x="61" y="42" width="27.5" height="43" fill="#c48852"/><rect x="61" y="42" width="27.5" height="2" fill="#dba574"/><rect x="83.5" y="60" width="2" height="9" rx="1" fill="#5a381e"/><rect x="89" y="42" width="28" height="43" fill="#3f2615"/><rect x="89" y="74" width="28" height="2.2" fill="#6b4529"/>';
+ if(!p.held)s+=bag(p.bx,p.by);
+ if(p.door<1){const w=117-dl;s+=`<rect x="${f1(dl)}" y="42" width="${f1(w)}" height="43" fill="#c48852"/><rect x="${f1(dl)}" y="42" width="${f1(w)}" height="2" fill="#dba574"/>`;if(w>6)s+=`<rect x="${f1(dl+2.5)}" y="60" width="2" height="9" rx="1" fill="#5a381e"/>`}
+ else s+='<path d="M117 42l8-4v51l-8-4z" fill="#b97d48"/><path d="M117 42l8-4v2l-8 4z" fill="#d29a66"/>';
+ if(p.held)s+=bag(p.bx,p.by);
+ if(p.hx<170)s+=arm(p.hx);
+ return s;
+}
 
-    <section class="section results-section" id="results">
-      <div class="container">
-        <div class="section-heading centered light-heading">
-          <p class="kicker">Main results</p>
-          <h2>Aggressive pruning, without losing the event.</h2>
-          <p>Qwen3-VL-4B on ActivityNet Captions with only 12.5% of visual tokens.</p>
-        </div>
+/* tokens: an 8 x 5 grid of 20-unit patches per frame */
+function cellsOf(x0,y0,x1,y1){const o=[];for(let c=0;c<8;c++)for(let r=0;r<5;r++){const ox=Math.min(x1,c*20+20)-Math.max(x0,c*20),oy=Math.min(y1,r*20+20)-Math.max(y0,r*20);if(ox>3&&oy>3)o.push([c,r])}return o}
+const K=([c,r])=>c*10+r;
+function semRoles(i){
+ const p=pose(T(i)),q=i?pose(T(i-1)):p,u=new Set(),R={ob:[],mo:[],cx:[]};
+ const add=(k,cells,max)=>{for(const c of cells){if(R[k].length>=max)break;if(!u.has(K(c))){u.add(K(c));R[k].push(c)}}};
+ if(p.held||p.door>.9)add('ob',cellsOf(p.bx,p.by+2,p.bx+16,p.by+14),2);
+ add('ob',[[3,2]],3);
+ if(p.hx<170&&Math.abs(p.hx-q.hx)>2)add('mo',cellsOf(p.hx-6,54,p.hx+8,66),4);
+ if(p.door>q.door+.2)add('mo',cellsOf(89,42,117,85),4);
+ add('cx',[[1,1]],1);
+ return R;
+}
+const SEM=[...Array(F)].map((_,i)=>semRoles(i));
+const allOf=R=>[...R.ob,...R.mo,...R.cx];
+const MODES={
+ merge:{cells:()=>[[0,0],[4,0],[7,0],[2,4],[6,4]],link:'track',ev:1,ln:3,
+  txt:'Merged without reading the sentence: the links stay, but small cues at the start and end vanish. e.g. ToMe, TokenSculpt'},
+ sal:{cells:i=>i>=3&&i<=5?cellsOf(60,40,160,90).slice(0,12):[],link:'track',ev:1,ln:2,
+  txt:'Tokens pile onto a few frames: the start and end go empty. e.g. FastV, FastVID'},
+ match:{cells:i=>{const p=pose(T(i));return p.held||p.door>.9?cellsOf(p.bx,p.by+2,p.bx+16,p.by+14).concat([[3,2]]):[[3,2],[4,2],[3,3]]},link:'same',ev:3,ln:1,
+  txt:'The same matching patch again and again: the changes between frames are missed. e.g. IVTP, LGTTP'},
+ sem:{cells:i=>allOf(SEM[i]),link:'track',ev:3,ln:3,roles:true,
+  txt:'Objects, motion and scene in every frame, more around the event: evidence and links both survive.'}
+};
+function trackLinks(A,B){const out=new Map();for(const b of B){let best=null,bd=9;for(const a of A){const d=Math.abs(a[1]-b[1])+.2*Math.abs(a[0]-b[0]);if(d<bd){bd=d;best=a}}if(best&&Math.abs(best[1]-b[1])<=1)out.set(best[1]*10+b[1],[best[1],b[1]])}return [...out.values()]}
+function links(A,B,kind){
+ if(!A.length||!B.length)return null;
+ if(kind==='same'){const s=new Set(A.map(K));return A.length===B.length&&B.every(c=>s.has(K(c)))?trackLinks(A,B):null}
+ const L=trackLinks(A,B);return L.length?L:null;
+}
+const grid=()=>{let d='';for(let c=1;c<8;c++)d+=`M${c*20} 0V100`;for(let r=1;r<5;r++)d+=`M0 ${r*20}H160`;return `<path d="${d}" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>`};
+const veil=cells=>{let d='M0 0H160V100H0Z';for(const [c,r] of cells)d+=`M${c*20} ${r*20}h20v20h-20Z`;return `<path class="veil" d="${d}" fill="#0b0f1a" fill-rule="evenodd"/>`};
+const box=(cells,col)=>cells.map(([c,r])=>`<rect x="${c*20+1.2}" y="${r*20+1.2}" width="17.6" height="17.6" rx="2" fill="none" stroke="${col}" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`).join('');
+const outl=(R,roles)=>roles?box(R.ob,'var(--ob)')+box(R.mo,'var(--mo)')+box(R.cx,'var(--cx)'):box(R,'#ffffff');
+const frame=(i,L,inner,cls='')=>`<g class="fr ${cls}" data-i="${i}"><svg x="${L.X(i)}" y="${L.Y(i)}" width="160" height="100" viewBox="0 0 160 100">${inner}</svg></g>`;
+/* the link (or the break) between frame i and frame i+1; across rows it leaves and enters at the row ends */
+function joint(i,Lk,L){
+ const same=L.R(i)===L.R(i+1),xa=L.X(i)+FW,ya0=L.Y(i),xb=L.X(i+1),yb0=L.Y(i+1),st=GX*.75;
+ if(Lk){
+  const d=Lk.map(([a,b])=>{const ya=ya0+a*20+10,yb=yb0+b*20+10;return same?`M${xa} ${ya}C${xa+20} ${ya} ${xb-20} ${yb} ${xb} ${yb}`:`M${xa} ${ya}H${xa+st}M${xb-st} ${yb}H${xb}`}).join('');
+  return `<g class="lk" data-g="${i}"><path pathLength="1" d="${d}"/></g>`;
+ }
+ const x=(cx,cy)=>`M${cx-8} ${cy-8}l16 16M${cx+8} ${cy-8}l-16 16`;
+ return `<g class="bk"><path d="${same?x((xa+xb)/2,ya0+50):x(xa+GX/2,ya0+50)+x(xb-GX/2,yb0+50)}"/></g>`;
+}
+function strip(mode,pre,L){
+ const M=MODES[mode],cs=[...Array(F)].map((_,i)=>M.cells(i));let s='';
+ for(let i=0;i<F;i++)s+=frame(i,L,scene(T(i))+grid()+veil(cs[i])+'<g class="ol">'+(M.roles?outl(SEM[i],1):outl(cs[i],0))+'</g>',pre);
+ for(let i=0;i<F-1;i++)s+=joint(i,links(cs[i],cs[i+1],M.link),L);
+ return s;
+}
+/* a bracket under frames a..b, split per row */
+function bracket(L,a,b,fs){
+ let s='<g class="span">';
+ for(let r=L.R(a);r<=L.R(b);r++){
+  const i0=Math.max(a,r*L.cols),i1=Math.min(b,r*L.cols+L.cols-1),x0=L.X(i0),x1=L.X(i1)+FW,y=L.Y(i0)+FH+8,h=fs*.7,ty=f1(y+h+fs*1.1);
+  s+=`<path d="M${x0} ${y}v${f1(h)}H${x1}v${f1(-h)}" fill="none" stroke="var(--ink)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  if(i0===a)s+=`<text x="${f1(x0+fs*.3)}" y="${ty}" font-size="${f1(fs)}" font-weight="700" fill="var(--ink)">start</text>`;
+  if(i1===b)s+=`<text x="${f1(x1-fs*.3)}" y="${ty}" font-size="${f1(fs)}" font-weight="700" fill="var(--ink)" text-anchor="end">end</text>`;
+ }
+ return s+'</g>';
+}
+/* labels placed on the kept tokens of one large frame */
+function pill(x,y,text,bg,fg,fs){const w=text.length*fs*.6+fs*1.3,h=fs*1.55;x=clamp(x,w/2+1,159-w/2);return `<g class="lbl"><rect x="${f1(x-w/2)}" y="${f1(y-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h/2)}" fill="${bg}"/><text x="${f1(x)}" y="${f1(y+fs*.36)}" font-size="${f1(fs)}" font-weight="700" text-anchor="middle" fill="${fg}" font-family="Inter,system-ui,sans-serif">${text}</text></g>`}
+function labels(i,R,fs,show){
+ const p=pose(T(i));let s='';
+ const above=(c,r)=>[c*20+10,r*20-fs*.95],below=(c,r)=>[c*20+10,r*20+20+fs*.95];
+ if(show.ob){const bagc=R.ob.find(([c,r])=>r===3);if(bagc&&(p.held||p.door>.9)){const [x,y]=below(...bagc);s+=pill(x+(R.ob.filter(([c,r])=>r===3).length>1?10:0),y,'bag','#4f7dff','#fff',fs)}
+  const cab=R.ob.find(([c,r])=>c===3&&r===2);if(cab){const [x,y]=above(...cab);s+=pill(x-4,y,'cabinet','#4f7dff','#fff',fs)}}
+ if(show.mo&&R.mo.length){const hand=cellsOf(p.hx-6,54,p.hx+8,66).filter(c=>R.mo.some(m=>K(m)===K(c)));const c=(hand.length?hand:R.mo).reduce((a,b)=>b[0]>a[0]?b:a);const [x,y]=above(...c);s+=pill(x,y,hand.length?'hand':'door','#ff4a36','#fff',fs)}
+ if(show.cx&&R.cx.length){const [x,y]=above(...R.cx[0]);s+=pill(x,y,'window','#ffc928','#11141d',fs)}
+ return s;
+}
+const fsFor=el=>Math.max(4.2,13.5*160/Math.max(1,el.clientWidth));
 
-        <div class="result-layout">
-          <div class="score-card hero-score reveal">
-            <p>SemVID mIoU</p>
-            <strong>38.49</strong>
-            <span>95.4% of the full-token baseline</span>
-            <div class="meter"><i style="width:95.4%"></i></div>
-          </div>
-          <div class="compact-stats">
-            <article class="score-card reveal"><p>Prefill latency</p><strong>217.7<small> ms</small></strong><span>from 1263.4 ms</span></article>
-            <article class="score-card reveal"><p>Video FLOPs</p><strong>4.8<small> T</small></strong><span>from 59.4 TFLOPs</span></article>
-            <article class="score-card reveal"><p>Charades-STA</p><strong>49.89</strong><span>89.0% retained</span></article>
-            <article class="score-card reveal"><p>Token budget</p><strong>12.5<small>%</small></strong><span>training-free pruning</span></article>
-          </div>
-        </div>
+/* hero: the large frame and the strip play frame by frame */
+const viewer=$('#viewer'),stripEl=$('#strip'),ans=$('#ans');
+let HL,frs=[],lks=[],ph=null,spanG=null,cur=-1,curPr=false,heroVis=true;
+stripEl.classList.add('hold');
+function showViewer(i,pruned){
+ const R=SEM[i];
+ viewer.classList.remove('pr');
+ viewer.innerHTML=scene(T(i))+grid()+veil(allOf(R))+`<g class="ol">${outl(R,1)}</g>`+labels(i,R,fsFor(viewer),{ob:1,mo:1,cx:1});
+ if(pruned)viewer.classList.add('pr');
+}
+function applyHero(){
+ const all=cur>=F;
+ frs.forEach((f,i)=>{f.classList.toggle('seen',all||i<=cur);f.classList.toggle('pr',all||i<cur||(i===cur&&curPr))});
+ lks.forEach(l=>{const g=+l.dataset.g;l.classList.toggle('on',all||g<cur-1||(g===cur-1&&curPr))});
+ spanG.classList.toggle('on',all);ans.classList.toggle('on',all);
+ if(cur>=0&&cur<F)ph.style.transform=`translate(${HL.X(cur)}px,${HL.Y(cur)}px)`;
+}
+function drawHero(){
+ const w=stripEl.clientWidth||600,cols=w<560?4:8,W=cols*FW+(cols-1)*GX,fs=13*(W+2*(cols<8?GX:6))/w;
+ HL=lay(w,0,8+fs*2.2);vb(stripEl,HL);
+ stripEl.innerHTML=strip('sem','',HL)+bracket(HL,1,6,fs)+'<rect class="ph" x="-4" y="-4" width="168" height="108" rx="5"/>';
+ frs=$$('#strip .fr');lks=$$('#strip .lk');ph=$('#strip .ph');spanG=$('#strip .span');
+ if(RM)ph.style.display='none';
+ applyHero();
+}
+function heroStep(){
+ if(document.hidden||!heroVis){setTimeout(heroStep,500);return}
+ if(cur>=F){cur=-1;curPr=false;applyHero();setTimeout(heroStep,500);return}
+ cur++;curPr=false;
+ if(cur===F){applyHero();setTimeout(heroStep,2600);return}
+ showViewer(cur,false);applyHero();
+ setTimeout(()=>{if(cur<F){curPr=true;viewer.classList.add('pr');applyHero()}},380);
+ setTimeout(heroStep,1150);
+}
 
-        <div class="comparison-card reveal">
-          <div class="comparison-copy">
-            <p class="kicker">Accuracy–efficiency trade-off</p>
-            <h3>Comparable speed. Much stronger grounding.</h3>
-            <p>FastVID is marginally faster, but SemVID recovers <strong>+5.33 mIoU</strong> by preserving the evidence chain.</p>
-          </div>
-          <div class="comparison-table-wrap">
-            <table>
-              <thead><tr><th>Method</th><th>mIoU ↑</th><th>Prefill ↓</th><th>Speedup ↑</th></tr></thead>
-              <tbody>
-                <tr><td>Full tokens</td><td>40.33</td><td>1263.4 ms</td><td>1.0×</td></tr>
-                <tr><td>VisionZip</td><td>19.89</td><td>895.2 ms</td><td>1.4×</td></tr>
-                <tr><td>FastVID</td><td>33.16</td><td>209.7 ms</td><td>6.0×</td></tr>
-                <tr class="semvid-row"><td><span>SemVID</span></td><td><strong>38.49</strong></td><td>217.7 ms</td><td>5.8×</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+/* problem: two small strips */
+function mini(id,hi){
+ const el=$('#'+id),L=lay(el.clientWidth||600,0,0,520,6);vb(el,L);
+ let s='';for(let i=0;i<F;i++)s+=frame(i,L,scene(T(i))+(hi.includes(i)?'':'<rect width="160" height="100" fill="#ffffff" opacity=".62"/>'));
+ const a=Math.min(...hi),b=Math.max(...hi);
+ for(let r=L.R(a);r<=L.R(b);r++){const i0=Math.max(a,r*L.cols),i1=Math.min(b,r*L.cols+L.cols-1);
+  s+=`<rect x="${L.X(i0)-4}" y="${L.Y(i0)-4}" width="${L.X(i1)+168-L.X(i0)}" height="108" rx="6" fill="none" stroke="#11141d" stroke-width="3" vector-effect="non-scaling-stroke"/>`}
+ el.innerHTML=s;
+}
 
-        <div class="retention-layout">
-          <figure class="paper-figure compact-figure reveal">
-            <img loading="lazy" src="assets/figure_retention_tendency.png" width="1228" height="681" alt="Accuracy retention curves across three visual token budgets and three video grounding benchmarks.">
-            <figcaption>Across three benchmarks and increasingly aggressive budgets, SemVID degrades more gracefully than competing methods.</figcaption>
-          </figure>
-          <div class="insight-stack reveal">
-            <p class="kicker">What the ablations say</p>
-            <h3>The allocation policy is portable.</h3>
-            <p>Replacing FastVID’s uniform allocation with SemVID’s semantic budget raises Charades-STA mIoU from <strong>35.98 to 48.88</strong>.</p>
-            <div class="delta"><span>+12.90</span> mIoU</div>
-          </div>
-        </div>
-      </div>
-    </section>
+/* chain: four strategies */
+const csvg=$('#chainsvg');let CM='sem';
+function drawChain(){
+ const L=lay(csvg.clientWidth||900);vb(csvg,L);
+ csvg.innerHTML=strip(CM,'pr',L);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#chainsvg .lk').forEach(l=>l.classList.add('on'))));
+}
+function setMode(m){
+ const M=MODES[m];CM=m;
+ $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===m?'true':'false'));
+ drawChain();
+ const W=['','low','medium','high'],lv=n=>'<span class="lv" aria-hidden="true">'+[1,2,3].map(k=>k<=n?'<i class="f"></i>':'<i></i>').join('')+'</span>';
+ $('#vE').innerHTML='Evidence kept '+lv(M.ev)+'<b>'+W[M.ev]+'</b>';
+ $('#vL').innerHTML='Links between frames '+lv(M.ln)+'<b>'+W[M.ln]+'</b>';
+ $('#ctext').textContent=M.txt;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.m)));
+$('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const ts=$$('.tab'),i=ts.findIndex(t=>t.getAttribute('aria-selected')==='true'),n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];n.focus();setMode(n.dataset.m)});
 
-    <section class="section analysis-section" id="analysis">
-      <div class="container">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="kicker">Inside the evidence chain</p>
-            <h2>See what survives.</h2>
-          </div>
-          <p>The analysis makes the mechanism visible: where tokens are allocated, whether intermediate frames stay connected, and where the model’s attention lands after pruning.</p>
-        </div>
+/* method: tokens kept per frame, then the roles inside one frame */
+const bsvg=$('#budget'),mframe=$('#mframe'),MI=3;
+function drawBudget(){
+ const BH=200,L=lay(bsvg.clientWidth||560,BH,0,480);vb(bsvg,L);
+ let bs='';
+ for(let i=0;i<F;i++){
+  const R=SEM[i],stack=[...R.cx.map(()=>'var(--cx)'),...R.ob.map(()=>'var(--ob)'),...R.mo.map(()=>'var(--mo)')];
+  stack.forEach((col,k)=>{bs+=`<rect class="tk" style="transition-delay:${(i*4+k)*28}ms" x="${L.X(i)+30}" y="${L.Y(i)-6-(k+1)*24}" width="100" height="19" rx="3" fill="${col}"/>`});
+  bs+=`<svg x="${L.X(i)}" y="${L.Y(i)}" width="160" height="100" viewBox="0 0 160 100">${scene(T(i))}</svg>`;
+ }
+ bsvg.innerHTML=bs;
+}
+let step=0,auto=!RM;
+function showStep(s){
+ step=s;$$('.step').forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
+ const R=SEM[MI],show={ob:s>=1,mo:s>=2,cx:s>=3},cells=[...(show.ob?R.ob:[]),...(show.mo?R.mo:[]),...(show.cx?R.cx:[])];
+ mframe.classList.remove('pr');
+ mframe.innerHTML=scene(T(MI))+grid()+veil(cells)+`<g class="ol">${box(show.ob?R.ob:[],'var(--ob)')+box(show.mo?R.mo:[],'var(--mo)')+box(show.cx?R.cx:[],'var(--cx)')}</g>`+labels(MI,R,fsFor(mframe),show);
+ if(s>0)requestAnimationFrame(()=>mframe.classList.add('pr'));
+ if(s===0){bsvg.classList.remove('on');requestAnimationFrame(()=>requestAnimationFrame(()=>bsvg.classList.add('on')))}else bsvg.classList.add('on');
+}
+$$('.step').forEach(b=>b.addEventListener('click',()=>{auto=false;showStep(+b.dataset.s)}));
 
-        <div class="visual-story">
-          <figure class="paper-figure story-figure reveal">
-            <img loading="lazy" src="assets/vis_budget_allocation.png" width="2800" height="1575" alt="Token budget allocation across frames for ToMe, VScan, FastVID, and SemVID.">
-            <figcaption><strong>Semantic allocation.</strong> SemVID concentrates capacity around the ground-truth event while preserving relay evidence in intermediate frames. Other methods are uniform, collapse onto a few frames, or leave gaps.</figcaption>
-          </figure>
-          <figure class="paper-figure story-figure reveal">
-            <img loading="lazy" src="assets/vis_attention.png" width="2800" height="1575" alt="Attention landing maps for VisionZip, FastVID, and SemVID at different pruning ratios.">
-            <figcaption><strong>Attention landing.</strong> Even at low budgets, SemVID retains attention on decisive evidence such as the hands and red bag, whereas competing methods progressively lose it.</figcaption>
-          </figure>
-        </div>
+/* results */
+const RES={8:[['ActivityNet Captions',[['VisionZip',49.3],['FastVID',82.2],['SemVID',95.4]]],['Charades-STA',[['VisionZip',65.7],['FastVID',64.2],['SemVID',89.0]]]],
+ 4:[['ActivityNet Captions',[['VisionZip',57.8],['FastVID',85.1],['SemVID',96.9]]],['Charades-STA',[['VisionZip',76.9],['FastVID',68.0],['SemVID',93.3]]]]};
+$('#rbars').innerHTML=RES[8].map(([d,rows],g)=>`<div class="rg"><h3>${d}</h3>`+rows.map(([n,v],k)=>`<div class="rb${n==='SemVID'?' me':''}"><span>${n}</span><i id="r${g}${k}" style="--w:${v}%"></i><b id="v${g}${k}">${v.toFixed(1)}%</b></div>`).join('')+'</div>').join('')+'<p class="small" style="margin-top:10px">Grounding mIoU kept vs. every token, Qwen3-VL-4B.</p>';
+function setBudget(b){
+ $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===String(b)?'true':'false'));
+ RES[b].forEach(([d,rows],g)=>rows.forEach(([n,v],k)=>{$('#r'+g+k).style.setProperty('--w',v+'%');$('#v'+g+k).textContent=v.toFixed(1)+'%'}));
+}
+$$('.seg button').forEach(x=>x.addEventListener('click',()=>setBudget(+x.dataset.b)));
 
-        <div class="transfer-card reveal">
-          <div>
-            <p class="kicker">Beyond temporal grounding</p>
-            <h3>The same evidence principles transfer to VideoQA.</h3>
-          </div>
-          <div class="transfer-number"><strong>99.7%</strong><span>LongVideoBench accuracy retained<br>with 25% visual tokens</span></div>
-          <div class="transfer-number"><strong>99.4%</strong><span>VideoMME accuracy retained<br>with 25% visual tokens</span></div>
-        </div>
-      </div>
-    </section>
+/* copy */
+$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#bibtex').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy BibTeX',1800)});
 
-    <section class="section citation-section" id="citation">
-      <div class="container citation-layout">
-        <div>
-          <p class="kicker">Citation</p>
-          <h2>Found this useful?</h2>
-          <p>Please cite our paper and star the repository. It helps others discover the project.</p>
-          <div class="citation-actions">
-            <a class="button button-secondary" href="https://github.com/JiaqiLi404/SemVID">View repository</a>
-            <a class="text-link" href="assets/semvid-paper.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <div class="bibtex-card">
-          <button class="copy-button" type="button" data-copy-target="bibtex" aria-label="Copy BibTeX">Copy</button>
-          <pre id="bibtex"><code>@article{li2026keeping,
-  title   = {Keeping the Evidence Chain: Semantic Evidence
-             Allocation for Training-Free Token Pruning in
-             Video Temporal Grounding},
-  author  = {Li, Jiaqi and Zheng, Shuntian and Shen, Yixian and
-             Huang, Jia-Hong and Lu, Xiaoman and Ni, Minzhe and
-             Guan, Yu},
-  journal = {arXiv preprint arXiv:2603.05663},
-  year    = {2026}
-}</code></pre>
-        </div>
-      </div>
-    </section>
-  </main>
+/* first draw */
+drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);setMode('sem');drawBudget();showStep(RM?3:0);
+if(RM){cur=F;applyHero();showViewer(4,true)}else{showViewer(0,false);heroStep()}
+setInterval(()=>{if(auto&&!document.hidden&&$('#method').classList.contains('run'))showStep((step+1)%4)},2800);
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>Open Visual-Pruning Suite (SemVID)</strong><br><span>Efficient video understanding without breaking the evidence chain.</span></p>
-      <div class="footer-links">
-        <a href="https://arxiv.org/abs/2603.05663">Paper</a>
-        <a href="https://github.com/JiaqiLi404/SemVID">Code</a>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
+/* visibility, chapter timeline */
+const secs=$$('main section'),clips=$$('#track a'),head=$('#head');
+const vis=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('run',e.isIntersecting);if(e.target.id==='top')heroVis=e.isIntersecting}),{threshold:.25});
+secs.forEach(s=>vis.observe(s));
+let ticking=false;
+function scrub(){
+ ticking=false;
+ const max=document.documentElement.scrollHeight-innerHeight,pr=max>0?scrollY/max:0;
+ head.style.left=`calc(${(pr*100).toFixed(2)}% - ${(pr*3).toFixed(2)}px)`;
+ let on=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)on=i});
+ clips.forEach((c,i)=>c.classList.toggle('on',i===on));
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(scrub)}},{passive:true});
+scrub();
 
-  <script src="script.js"></script>
+/* redraw on resize */
+let rt=0;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);drawChain();drawBudget();if(cur>=0&&cur<F)showViewer(cur,curPr);showStep(step);scrub()},150)});
+}
+</script>
 </body>
 </html>
