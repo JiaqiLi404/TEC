@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://jiaqili404.github.io/TEC/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/figures/tec-logo-dark.svg">
+      <img src="docs/figures/tec-logo.svg" width="220" alt="TEC logo, linking to the project page">
+    </picture>
+  </a>
+</p>
+
 <h1 align="center">TEC and CoverFold</h1>
 
 <h5 align="center"><em>From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs</em></h5>
@@ -6,8 +15,9 @@
 <h5 align="center"><em>Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding</em></h5>
 <p align="center">
   <a href="https://arxiv.org/abs/2611.41777"><img src="docs/figures/tec-arxiv.svg" height="25" alt="TEC paper on arXiv"></a>
+  <a href="https://jiaqili404.github.io/TEC/"><img src="docs/figures/tec-project.svg" height="25" alt="TEC project page"></a>
   <a href="https://arxiv.org/pdf/2603.05663"><img src="docs/figures/semvid-arxiv.svg" height="25" alt="SemVID paper on arXiv"></a>
-  <a href="https://jiaqili404.github.io/TEC/"><img src="docs/figures/semvid-project.svg" height="25" alt="SemVID project page"></a>
+  <a href="https://jiaqili404.github.io/TEC/semvid/"><img src="docs/figures/semvid-project.svg" height="25" alt="SemVID project page"></a>
 </p>
 
 Qwen3-VL and Qwen3.5 insert timestamp tokens before each group of video frames. These tokens tell the model when events happen and are essential for temporal reasoning. Each timestamp starts as a text label with no visual features of its own, yet it takes up space in the cache. As **CoverFold** prunes redundant visual patches, **Timestamp Evidence Consolidation (TEC)** lets later timestamps retain details from those patches. The model can then answer questions and locate events in a video stream with a smaller cache and no extra training.
@@ -157,17 +167,11 @@ We thank the Qwen team for releasing the video-language models used in this work
 **TEC and CoverFold.** [arXiv:2611.41777](https://arxiv.org/abs/2611.41777)
 
 ```bibtex
-@misc{li2026overhead,
-  title  = {From Overhead to Memory: Consolidating Visual Evidence into Timestamps
-            for Temporal-Aware Token Compression in Streaming Video {LLMs}},
-  author = {Li, Jiaqi and Wang, Guangming and Zheng, Shuntian and Lu, Xiaoman and
-            Pham, Hoang Hai and Zhang, Shuyan and Wen, Yue and Shen, Yixian and
-            Chen, Yongbo and Gu, Sai and Wang, Hesheng and Guan, Yu},
-  year   = {2026},
-  eprint = {2611.41777},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url = {https://arxiv.org/abs/2611.41777}
+@article{li2026overhead,
+  title={From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs},
+  author={Li, Jiaqi and Wang, Guangming and Zheng, Shuntian and Lu, Xiaoman and Pham, Hoang Hai and Zhang, Shuyan and Wen, Yue and Shen, Yixian and Chen, Yongbo and Gu, Sai and others},
+  journal={arXiv preprint arXiv:2611.41777},
+  year={2026}
 }
 ```
 

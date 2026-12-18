@@ -3,7 +3,7 @@
 <p align="center"><strong>Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding</strong><br>ECCV 2026</p>
 <p align="center">
   <a href="https://arxiv.org/pdf/2603.05663">Paper (PDF)</a> &nbsp;·&nbsp;
-  <a href="https://jiaqili404.github.io/TEC/">Project page</a> &nbsp;·&nbsp;
+  <a href="https://jiaqili404.github.io/TEC/semvid/">Project page</a> &nbsp;·&nbsp;
   <a href="#run-semvid">Run SemVID</a> &nbsp;·&nbsp;
   <a href="README.md">TEC / CoverFold</a>
 </p>
