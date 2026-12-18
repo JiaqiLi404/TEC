@@ -132,6 +132,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .key .k-kept{width:12px;height:12px;border-radius:3px;background:var(--vis)}
 .key .k-drop{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--drop)}
 .key .k-dropd{width:12px;height:12px;border-radius:3px;border:1.5px dashed var(--drop)}
+.key .k-del{width:12px;height:12px;border-radius:3px;background:#f7ecde;box-shadow:inset 0 0 0 1px rgba(6,34,46,.25)}
 .key .k-dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
 .key .k-read{width:22px;height:0;border-top:2.5px dashed var(--pink)}
 .key .k-chg,.key .k-rep{width:13px;height:13px;border-radius:3px;border:1.5px solid rgba(255,255,255,.85)}
@@ -171,7 +172,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .tl{margin-top:22px}
 
 /* squeeze */
-.sq{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sq{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:900px){.sq{grid-template-columns:minmax(0,1fr)}}
 .board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.4vw,4px);max-width:320px}
 @media(max-width:900px){.board{grid-template-columns:repeat(16,minmax(0,1fr));max-width:480px}}
@@ -221,31 +222,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 #slope text.ln{font-weight:600;fill:var(--ink)}
 
 /* tec */
-.tecgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr);gap:clamp(20px,3vw,48px);align-items:center}
+.tecgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
 @media(max-width:1000px){.tecgrid{grid-template-columns:minmax(0,1fr)}}
 .tecfig{margin:0}
-#tecsvg{width:100%;height:auto;display:block}
-#tecsvg .mbox,#tecsvg .memb{fill:var(--card);stroke:var(--line);stroke-width:2}
-#tecsvg .half{fill:var(--glow)}
-#tecsvg .lyr{stroke:var(--line);stroke-width:1.5}
-#tecsvg .mid{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 7}
-#tecsvg .arr{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#tecsvg .lab{fill:var(--muted);font:500 22px Inter,sans-serif}
-#tecsvg .lab.t{fill:var(--pinkt);font-weight:600}
-#tecsvg .lab.k{fill:var(--vis);font-weight:600}
-#tecsvg .lab.d{font-weight:600}
+#tecsvg{width:100%;height:auto;display:block;overflow:visible}
+#tecsvg .ttl{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;fill:var(--muted)}
+#tecsvg .ttl.us{fill:var(--pinkt)}
+#tecsvg .lab{font-family:Inter,sans-serif;font-weight:500;fill:var(--muted)}
+#tecsvg .frm{fill:none;stroke:var(--line);stroke-width:1.5}
 #tecsvg .chip{fill:var(--pink)}
-#tecsvg .ctx{fill:#06222e;font:600 17px ui-monospace,Menlo,monospace}
-#tecsvg .kq{fill:var(--vis)}
-#tecsvg .dq{fill:var(--drop);fill-opacity:.22;stroke:var(--drop);stroke-width:2;stroke-dasharray:4 3}
-#tecsvg .rd{fill:none;stroke:var(--pink);stroke-width:2.5;stroke-dasharray:8 7}
-#tecsvg .ring{fill:none;stroke:var(--pink);stroke-width:3}
-#tecsvg .cardb{fill:none;stroke:var(--line);stroke-width:2}
-#tecsvg .gone{fill:var(--muted);font:600 20px Inter,sans-serif}
-.tecfig figcaption{font-size:14px;color:var(--muted);margin-top:6px}
-.tecfig .key{margin-top:8px}
-#tecsvg .mlab{display:none;fill:var(--muted);font:600 38px Inter,sans-serif}
-@media(max-width:600px){#tecsvg .lab,#tecsvg .gone{display:none}#tecsvg .mlab{display:inline}.flow>.tecfig{margin:6px calc(-1 * max(5vw,16px)) 14px}.tecfig .key,.tecfig figcaption{padding:0 max(5vw,16px)}}
+#tecsvg .ctx{fill:#06222e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+#tecsvg .vd text{font-family:Inter,sans-serif;font-weight:600}
+#tecsvg .vd path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#tecsvg .vd.no text{fill:var(--muted)}#tecsvg .vd.no path{stroke:var(--muted)}
+#tecsvg .vd.yes text{fill:var(--pinkt)}#tecsvg .vd.yes path{stroke:var(--pinkt)}
+.tecfig .key{margin-top:10px}
 
 /* coverfold */
 .cf2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
@@ -340,10 +331,6 @@ html.pager .big{font-size:54px}
 html.pager #share+p{flex:1;margin:0;font-size:15px;line-height:1.35}
 html.pager .stackbar{margin:0;height:14px}
 html.pager .kept{font-size:14px}
-html.pager #squeeze .mpi>h3{font-size:21px}
-html.pager #squeeze .rows{gap:16px}
-html.pager #squeeze .row{font-size:16px}
-html.pager #squeeze .row i{height:18px;border-radius:9px}
 html.pager .trio{grid-template-columns:minmax(0,1fr);gap:12px}
 html.pager .mini3{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:14px}
 html.pager .mini3>.scn{grid-row:1/3}
@@ -356,9 +343,7 @@ html.pager .slopebox{margin:0;gap:8px}
 html.pager .slopebox h3{font-size:21px}
 html.pager .slopebox p{margin:0 0 6px}
 html.pager #slope{height:220px}
-html.pager .mpi>.tecfig{margin-left:-16px;margin-right:-16px}
-html.pager .tecfig .key{padding:0 16px;margin-top:4px}
-html.pager .tecfig figcaption{display:none}
+html.pager .tecfig .key{margin-top:8px}
 html.pager .steps{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 html.pager .steps li{font-size:0;padding:0;background:none}
 html.pager .steps li b{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:9px 11px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
@@ -495,16 +480,9 @@ html.pager pre.bib{font-size:11.5px;margin:0}
    </div>
    <div>
     <p class="big" id="share">49.7%</p>
-    <p>of memory is timestamps (Charades-STA)</p>
+    <p>of memory is timestamps (Charades-STA, Qwen3-VL-4B)</p>
     <div class="stackbar" aria-hidden="true"><i id="sbar" style="width:49.7%"></i></div>
     <p class="kept" id="kept">9 timestamp tokens + 9 visual tokens per frame</p>
-    <h3>At 1 in 8, on three benchmarks</h3>
-    <div class="rows">
-     <div class="row"><span>Video-MME</span><i style="--w:40.8%"></i><b>40.8%</b></div>
-     <div class="row"><span>Charades-STA</span><i style="--w:49.7%"></i><b>49.7%</b></div>
-     <div class="row"><span>ActivityNet</span><i style="--w:65.8%"></i><b>65.8%</b></div>
-    </div>
-    <p class="small" style="margin-top:10px">Qwen3-VL-4B. ≈ marks an estimate.</p>
    </div>
   </div>
  </div>
@@ -534,17 +512,17 @@ html.pager pre.bib{font-size:11.5px;margin:0}
  <div class="wrap tecgrid flow">
   <div class="copy">
    <h2>TEC: timestamps absorb what is dropped</h2>
-   <p>Models already see each frame through its timestamp, in the first half of their layers (blocking this costs 3.7 points). TEC reuses that path.</p>
+   <p>Timestamps are never dropped, so TEC stores what is dropped in them. Models already see frames through them: blocking this costs 3.7 points.</p>
    <ul class="steps later" id="steps">
-    <li><b>Keep</b>A pruner keeps a few tokens. The timestamp always stays.</li>
-    <li><b>Visit</b>Dropped tokens pass only the first half of the layers.</li>
-    <li><b>Absorb</b>The timestamp reads the dropped tokens of the last four frames.</li>
-    <li><b>Delete</b>After four frames they are deleted. Memory keeps only timestamps and kept tokens.</li>
+    <li><b>Drop</b>A pruner keeps a few tokens and drops the rest, including the phone.</li>
+    <li><b>Read</b>With TEC, the next timestamps first read the dropped tokens.</li>
+    <li><b>Delete</b>The dropped tokens are deleted. Memory keeps no extra tokens.</li>
+    <li><b>Stay</b>The timestamps stay, and the phone's evidence stays with them.</li>
    </ul>
    <p class="stepcap" id="stepcap" aria-hidden="true"></p>
    <button type="button" class="btn later" id="tecplay" aria-pressed="false">Pause</button>
   </div>
-  <figure class="tecfig"><svg id="tecsvg" viewBox="0 0 1000 560" role="img" aria-label="Animation: a new frame is split into a pink timestamp, blue kept tokens and grey dropped tokens. All enter the model on the left. Pink and blue travel through every layer into memory; grey tokens stop halfway and wait for four frames while each new timestamp reads them through pink lines, then they are deleted."></svg><div class="key"><span><i class="k-ts"></i>timestamp</span><span><i class="k-kept"></i>kept token</span><span><i class="k-dropd"></i>dropped token</span><span><i class="k-read"></i>timestamp reads it</span></div><figcaption>One new frame per round, moving left to right through the model.</figcaption></figure>
+  <figure class="tecfig"><svg id="tecsvg" role="img" aria-label="The same frame without and with TEC. A pruner keeps three blue tokens; the token holding the phone is dropped. Without TEC the dropped tokens are deleted at once, and the next four timestamps arrive empty: the phone is gone. With TEC the next four timestamps first read the dropped tokens, light up and carry a phone badge, then the dropped tokens are deleted: the phone lives on in the timestamps."></svg><div class="key"><span><i class="k-kept"></i>kept token</span><span><i class="k-dropd"></i>dropped token</span><span><i class="k-del"></i>deleted</span><span><i class="k-dot"></i>read by a timestamp</span></div></figure>
  </div>
  <a class="next" href="#coverfold">TEC fits any pruner. We also built a better one<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
@@ -877,86 +855,92 @@ const drawSlope = () => {
 const slopeRO = new ResizeObserver(drawSlope);
 slopeRO.observe(slope);
 
-/* TEC: one new frame per round, through the model's layers */
-const tsvg = $('#tecsvg');
-const TP = 4.6, HALF = 470;
-const tecA = { sec: 'tec', lt: 0, still: TP * 0.3, paused: false, drawn: false, draw: () => {} };
-tsvg.innerHTML =
-  `<text class="lab" x="95" y="30" text-anchor="middle">new frame</text>` +
-  scene({ door: 0.35 }).replace('<svg ', '<svg x="20" y="40" width="150" height="112" ') +
-  `<rect class="cardb" x="20" y="40" width="150" height="112" rx="10"/>` +
-  `<rect class="mbox" x="200" y="160" width="540" height="372" rx="18"/>` +
-  `<path class="half" d="M218 160H${HALF}V532H218a18 18 0 0 1-18-18V178a18 18 0 0 1 18-18z"/>` +
-  [...Array(11).keys()].map(i => `<line class="lyr" x1="${245 + i * 45}" x2="${245 + i * 45}" y1="200" y2="516"/>`).join('') +
-  `<line class="mid" x1="${HALF}" x2="${HALF}" y1="160" y2="532"/>` +
-  `<text class="lab" x="470" y="148" text-anchor="middle">the model's layers, input to output</text>` +
-  `<text class="lab" x="335" y="190" text-anchor="middle">first half</text><text class="lab" x="605" y="190" text-anchor="middle">second half</text>` +
-  `<text class="lab t" x="190" y="222" text-anchor="end">timestamp</text>` +
-  `<text class="lab k" x="190" y="277" text-anchor="end">kept tokens</text>` +
-  `<text class="lab d" x="190" y="334" text-anchor="end">dropped tokens</text>` +
-  `<text class="lab" x="403" y="514" text-anchor="middle">wait here 4 frames</text>` +
-  `<path class="arr" d="M745 215h18m-7-7l7 7-7 7"/>` +
-  `<rect class="memb" x="770" y="160" width="210" height="372" rx="18"/>` +
-  `<text class="lab" x="875" y="148" text-anchor="middle">memory</text>` +
-  `<text class="mlab" x="470" y="146" text-anchor="middle">model</text>` +
-  `<text class="mlab" x="875" y="146" text-anchor="middle">memory</text>` +
-  `<text class="mlab" x="335" y="194" text-anchor="middle">first half</text>`;
-const tdyn = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-tsvg.append(tdyn);
+/* TEC: the same frame without and with TEC; the phone sits in a dropped token */
+const tsvg = $('#tecsvg'), NS = 'http://www.w3.org/2000/svg';
+const TP = 9, KEEP = [2, 11, 19], PHONE = 7, SRC = [6, 8, 12, 13, 1, 3];
+const tecA = { sec: 'tec', lt: 0, still: TP * 0.86, paused: false, drawn: false, draw: () => {} };
+const tBot = document.createElementNS(NS, 'g'), tDyn = document.createElementNS(NS, 'g'), tTop = document.createElementNS(NS, 'g');
+tsvg.append(tBot, tDyn, tTop);
 const stepsEl = $$('#steps li');
-let tecStep = -1;
+let tecStep = -1, TL = null;
 const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-const lerp = (a, b, x) => a + (b - a) * x;
-const chipS = (x, y, k, op) => `<g opacity="${op.toFixed(2)}"><rect class="chip" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="74" height="30" rx="15"/><text class="ctx" x="${(x + 37).toFixed(1)}" y="${(y + 21).toFixed(1)}" text-anchor="middle">&lt;${k} s&gt;</text></g>`;
-const blueS = (x, y, op) => `<rect class="kq" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="28" height="28" rx="5" opacity="${op.toFixed(2)}"/><rect class="kq" x="${(x + 36).toFixed(1)}" y="${y.toFixed(1)}" width="28" height="28" rx="5" opacity="${op.toFixed(2)}"/>`;
-const greyS = (x, y, op, sel) => {
-  let s = '';
-  for (let i = 0; i < 5; i++) {
-    const xx = (x + i * 26).toFixed(1), yy = y.toFixed(1);
-    if (sel < 1) s += `<rect class="kq" x="${xx}" y="${yy}" width="22" height="22" rx="4" opacity="${(op * (1 - sel)).toFixed(2)}"/>`;
-    if (sel > 0) s += `<rect class="dq" x="${xx}" y="${yy}" width="22" height="22" rx="4" opacity="${(op * sel).toFixed(2)}"/>`;
+const ramp = (p, a, b) => ease((p - a) / (b - a));
+const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+const chipT = (x, y, w, h, fs, txt) => `<rect class="chip" x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="${h / 2}"/><text class="ctx" x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * 0.36)}" font-size="${fs}" text-anchor="middle">${txt}</text>`;
+const tecLayout = () => {
+  const W = Math.round(tsvg.clientWidth);
+  if (!W || (TL && TL.W === W)) return;
+  const nar = W < 420, fw = Math.round(Math.min(320, Math.max(140, W * (nar ? 0.42 : 0.47)))), fh = Math.round(fw * 0.625);
+  const th = nar ? 26 : 34, pgap = nar ? 16 : 28, fs = nar ? 11.5 : 13.5;
+  const pw = Math.round(fs * 5.2 + 14), pH = Math.round(fs * 2.15), pg = nar ? 8 : 12, rg = nar ? 9 : 12, lab = nar ? 12 : 13.5;
+  const rx = fw + (nar ? 12 : 26), bx = rx + Math.max(0, (W - rx - (2 * pw + pg + 8)) / 2);
+  const blk = lab + 8 + 2 * pH + rg, ph = th + fh, H = 2 * ph + pgap;
+  const sfs = +(fs * 0.9).toFixed(1), sw = Math.round(sfs * 4.9 + 12), sh = Math.round(fs * 1.85);
+  const L = { W, nar, fs, pw, pH, panels: [], vd: [] };
+  let bot = '', top = '';
+  for (let i = 0; i < 2; i++) {
+    const y0 = i * (ph + pgap), fy = y0 + th, oy = fy + Math.max(0, (fh - blk) / 2), ty = y0 + th - (nar ? 9 : 12);
+    const P = { fy, cw: fw / 5, ch: fh / 5, pills: [] };
+    for (let j = 0; j < 4; j++) P.pills.push([bx + (j % 2) * (pw + pg), oy + lab + 8 + Math.floor(j / 2) * (pH + rg)]);
+    bot += `<clipPath id="tclip${i}"><rect x="0" y="${fy}" width="${fw}" height="${fh}" rx="10"/></clipPath><g clip-path="url(#tclip${i})">${scene({ vb: '40 50 60 45' }).replace('<svg ', `<svg x="0" y="${fy}" width="${fw}" height="${fh}" `)}</g>`;
+    top += `<rect class="frm" x="0.75" y="${fy + 0.75}" width="${fw - 1.5}" height="${fh - 1.5}" rx="10"/>` + chipT(6, fy + 6, sw, sh, sfs, '&lt;13.3 s&gt;');
+    top += `<text class="ttl${i ? ' us' : ''}" x="0" y="${ty}" font-size="${nar ? 15 : 17}">${i ? 'With TEC' : 'Without TEC'}</text>`;
+    top += `<text class="lab" x="${f1(bx)}" y="${f1(oy + lab)}" font-size="${lab}">next timestamps</text>`;
+    top += `<g class="vd ${i ? 'yes' : 'no'}" opacity="0"><path transform="translate(${f1(bx)} ${ty - 12})" d="${i ? 'M2 8.5l4 4L14 3.5' : 'M3 3l10 10M13 3L3 13'}"/><text x="${f1(bx + 21)}" y="${ty}" font-size="${nar ? 13 : 14.5}">${i ? 'The phone lives on' : 'The phone is gone'}</text></g>`;
+    L.panels.push(P);
   }
-  return s;
+  tsvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  tBot.innerHTML = bot; tTop.innerHTML = top;
+  L.vd = [...tTop.querySelectorAll('.vd')];
+  TL = L; tecA.drawn = false;
 };
 tecA.draw = t => {
-  const u = t / TP + 12, n = Math.floor(u), p = u - n;
-  const sd = ease((p - 0.42) / 0.1), land = ease((p - 0.75) / 0.17);
+  if (!TL) return;
+  const L = TL, u = t / TP, p = u - Math.floor(u), out = 1 - ramp(p, 0.95, 1);
+  const kin = ramp(p, 0.04, 0.12) * out, ring = ramp(p, 0.07, 0.13) * out;
+  const del = [ramp(p, 0.16, 0.24) * out, ramp(p, 0.60, 0.70) * out];
   let s = '';
-  for (let k = n - 1; k >= n - 9; k--) {
-    const y = 486 - 40 * (n - 1 - k + land);
-    const op = y < 200 ? Math.max(0, (y - 160) / 40) : 1;
-    if (op > 0) s += chipS(790, y, k, op) + blueS(872, y + 1, op);
-  }
-  for (let k = n - 3; k <= n - 1; k++) {
-    const y = 372 + 30 * (n - 1 - k + (p >= 0.42 ? sd : 0));
-    const op = k === n - 3 && p >= 0.42 ? 1 - sd : 1;
-    if (op > 0.01) s += greyS(340, y, op, 1);
-  }
-  if (p >= 0.42 && sd < 1) s += `<text class="gone" x="478" y="479" opacity="${Math.sin(Math.PI * sd).toFixed(2)}">deleted</text>`;
-  const sel = ease(p / 0.12);
-  let cx1 = 210, cy1 = 200, bx = 215, by = 256;
-  if (p >= 0.12 && p < 0.42) cx1 = lerp(210, 380, ease((p - 0.12) / 0.3));
-  else if (p >= 0.42 && p < 0.75) cx1 = lerp(380, 650, ease((p - 0.42) / 0.33));
-  else if (p >= 0.75) { cx1 = lerp(650, 790, land); cy1 = lerp(200, 486, land); }
-  if (p < 0.75) bx = cx1 + 5; else { bx = lerp(655, 872, land); by = lerp(256, 487, land); }
-  let gx = 210, gy = 316;
-  if (p >= 0.12 && p < 0.42) gx = lerp(210, 340, ease((p - 0.12) / 0.3));
-  else if (p >= 0.42) { gx = 340; gy = lerp(316, 372, sd); }
-  if (p >= 0.2 && p < 0.42) {
-    const rd = Math.sin(Math.PI * (p - 0.2) / 0.22), tx = cx1 + 37, ty = 215;
-    const srcs = [[gx + 63, gy + 11]];
-    for (let k = n - 3; k <= n - 1; k++) srcs.push([403, 372 + 30 * (n - 1 - k) + 11]);
-    for (const [sx, sy] of srcs) {
-      const mx = (sx + tx) / 2, my = Math.min(sy, ty) - 50;
-      s += `<path class="rd" opacity="${rd.toFixed(2)}" style="stroke-dashoffset:${(-t * 60).toFixed(1)}" d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/>`;
+  L.panels.forEach((P, i) => {
+    const d = del[i];
+    s += `<g clip-path="url(#tclip${i})">`;
+    for (let c = 0; c < 25; c++) {
+      const x = (c % 5) * P.cw, y = P.fy + Math.floor(c / 5) * P.ch;
+      const box = `x="${f1(x + 1.5)}" y="${f1(y + 1.5)}" width="${f1(P.cw - 3)}" height="${f1(P.ch - 3)}" rx="3"`;
+      if (KEEP.includes(c)) { s += `<rect ${box} fill="#0b6b90" fill-opacity="${f2(0.9 * kin)}" stroke="#fff" stroke-opacity="${f2(0.4 + 0.55 * kin)}" stroke-width="1.5"/>`; continue; }
+      s += `<rect ${box} fill="#06222e" fill-opacity="${f2(0.14 * kin * (1 - d))}" stroke="#fff" stroke-opacity="${f2((0.4 + 0.5 * kin) * (1 - d))}" stroke-width="1.3"${kin > 0.5 ? ' stroke-dasharray="4 3"' : ''}/>`;
+      if (d > 0.01) s += `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(P.cw + 0.5)}" height="${f1(P.ch + 0.5)}" fill="#f7ecde" fill-opacity="${f2(d)}"/>`;
     }
-  }
-  s += greyS(gx, gy, 1, sel) + blueS(bx, by, 1) + chipS(cx1, cy1, n, 1);
-  if (p >= 0.2 && p < 0.75) s += `<rect class="ring" x="${(cx1 - 4).toFixed(1)}" y="${(cy1 - 4).toFixed(1)}" width="82" height="38" rx="19" opacity="${Math.min(1, (p - 0.2) / 0.15).toFixed(2)}"/>`;
-  s += chipS(26, 46, n, 1);
-  if (p < 0.12) s += `<rect class="ring" x="20" y="40" width="150" height="112" rx="10" opacity="${(1 - p / 0.12).toFixed(2)}"/>`;
-  tdyn.innerHTML = s;
-  const st = p < 0.12 ? 0 : p < 0.2 ? 1 : p < 0.42 ? 2 : 3;
+    s += '</g>';
+    const ro = ring * (1 - d);
+    if (ro > 0.01) s += `<rect x="${f1((PHONE % 5) * P.cw + 0.5)}" y="${f1(P.fy + Math.floor(PHONE / 5) * P.ch + 0.5)}" width="${f1(P.cw - 1)}" height="${f1(P.ch - 1)}" rx="4" fill="none" stroke="#ff2e7e" stroke-width="3" opacity="${f2(ro)}"/>`;
+    P.pills.forEach(([x0, y0], j) => {
+      const a = ramp(p, 0.20 + 0.08 * j, 0.25 + 0.08 * j) * out;
+      if (a < 0.01) return;
+      const x = x0 - 10 * (1 - a), c = i ? ramp(p, 0.23 + 0.08 * j, 0.33 + 0.08 * j) * out : 0;
+      s += `<g opacity="${f2(a)}">`;
+      if (c > 0.01) s += `<rect x="${f1(x - 4)}" y="${f1(y0 - 4)}" width="${L.pw + 8}" height="${L.pH + 8}" rx="${(L.pH + 8) / 2}" fill="#ff2e7e" fill-opacity="${f2(0.16 * c)}" stroke="#ff2e7e" stroke-opacity="${f2(0.6 * c)}" stroke-width="1.5"/>`;
+      s += chipT(x, y0, L.pw, L.pH, L.fs, `&lt;${14 + j}.3 s&gt;`);
+      if (c > 0.01) s += `<g transform="translate(${f1(x + L.pw - 1)} ${f1(y0 + 1)}) scale(${f2(c)})"><circle r="9" fill="#fff" stroke="#ff2e7e" stroke-width="1.5"/><rect x="-5" y="-3.4" width="10" height="6.8" rx="1.4" fill="#14181c"/><rect x="-4" y="-2.4" width="8" height="4.8" rx=".6" fill="#3f7cff"/></g>`;
+      s += '</g>';
+    });
+    if (i) for (let j = 0; j < 4; j++) {
+      const lt = (p - 0.21 - 0.08 * j) / 0.13;
+      if (lt <= 0 || lt >= 1) continue;
+      const [x1, y1] = P.pills[j], ex = x1 + L.pw / 2, ey = y1 + L.pH / 2;
+      for (let k = 0; k < 6; k++) {
+        const f = lt * 1.6 - k * 0.12;
+        if (f <= 0 || f >= 1) continue;
+        const sc = k % 2 ? SRC[(j + k) % SRC.length] : PHONE;
+        const sx = (sc % 5 + 0.5) * P.cw, sy = P.fy + (Math.floor(sc / 5) + 0.5) * P.ch;
+        const mx = (sx + ex) / 2, my = Math.min(sy, ey) - 24, q = 1 - f;
+        s += `<circle cx="${f1(q * q * sx + 2 * q * f * mx + f * f * ex)}" cy="${f1(q * q * sy + 2 * q * f * my + f * f * ey)}" r="${L.nar ? 2.6 : 3.2}" fill="#ff2e7e" opacity="${f2(Math.sin(Math.PI * f) * out)}"/>`;
+      }
+    }
+  });
+  tDyn.innerHTML = s;
+  const vo = f2(ramp(p, 0.72, 0.78) * out);
+  for (const g of L.vd) g.setAttribute('opacity', vo);
+  const st = p < 0.18 ? 0 : p < 0.59 ? 1 : p < 0.72 ? 2 : 3;
   if (st !== tecStep) {
     tecStep = st;
     stepsEl.forEach((li, i) => li.classList.toggle('on', i === st));
@@ -964,6 +948,9 @@ tecA.draw = t => {
   }
 };
 anims.push(tecA);
+tecLayout();
+new ResizeObserver(tecLayout).observe(tsvg);
+document.fonts?.ready.then(() => { if (TL) { TL.W = 0; tecLayout(); } });
 $('#tecplay').addEventListener('click', e => {
   tecA.paused = !tecA.paused;
   e.currentTarget.textContent = tecA.paused ? 'Play' : 'Pause';
@@ -1020,7 +1007,7 @@ const PAGES = {
   top: [['.h-a > h1', '.h-a > .lede', '.h-b > .authors', '.h-b > .aff', '.h-a > .glance'], ['.h-b > .plain', '.hero-fig', ':scope > .next']],
   compress: [[':scope > .wrap', ':scope > .next']],
   time: [['.copy > h2', '.copy > p', '.strip'], ['.tl', ':scope > .next']],
-  squeeze: [['.head', '#seg', '#board', '#board + .key', ['#share', '#share + p'], '.stackbar', '#kept'], ['.sq h3', '.sq .rows', '.sq .rows + .small', ':scope > .next']],
+  squeeze: [['.head', '#seg', '#board', '#board + .key', ['#share', '#share + p'], '.stackbar', '#kept', ':scope > .next']],
   lost: [['.head', '.trio'], ['.slopebox', ':scope > .next']],
   tec: [['.copy > h2', '.copy > p:not(.stepcap)', '.tecfig', ['#steps', '#tecplay'], '#stepcap', ':scope > .next']],
   coverfold: [['.copy > h2', '.cfwrap', '#cfsteps', '#cfcap', '.copy > .rows', '.copy > .small', ':scope > .next']],

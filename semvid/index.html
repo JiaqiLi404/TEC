@@ -121,25 +121,25 @@ sup{font-size:.72em}
 .ph{fill:none;stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 
 /* problem */
-.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
-@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-.cards{display:grid;gap:12px}
+.cards{display:grid;gap:clamp(12px,2vw,18px);max-width:980px}
 .card{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.6);border:1.5px solid rgba(17,20,29,.12)}
 .card p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:15px;margin-bottom:10px}
 .card p b{font:800 18px/1.1 Archivo,system-ui,sans-serif}
 .card p em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
 .card>svg{width:100%;height:auto}
 .card figcaption{margin-top:8px;font-size:14px;font-weight:600}
-.cmp h3{font-size:20px;margin-bottom:12px}
-.cb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
-.cb i{height:26px;border-radius:6px;background:#11141d;width:var(--w)}
-.cb.g i{background:#d9271a}
-.cb b{text-align:right;font-weight:700}
 
 /* chain */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,max-content) 6px max-content;gap:6px 8px;align-items:end;margin-bottom:14px}
+.tlab{grid-row:1;font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:5px;border-bottom:2px solid var(--line)}
+.tlab.ex{grid-column:1/4}
+.tlab.us{grid-column:5;color:var(--bluet);border-color:var(--ob)}
+.tab{grid-row:2;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-weight:600;font-size:15px;line-height:1.15}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#t-sem{grid-column:5;border-color:var(--ob);color:var(--bluet)}
+#t-sem[aria-selected=true]{background:var(--ob);border-color:var(--ob);color:#fff}
+#ctext .eg{display:block;margin-top:4px;font-size:.9em;font-weight:700;color:var(--muted)}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr)) 0 minmax(0,1fr);gap:6px}.tab{padding:4px 6px;font-size:13px}.tlab{font-size:11px;letter-spacing:.08em}}
 .chainfig>svg{width:100%;height:auto;overflow:visible;margin-bottom:10px}
 .verdict{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;font-size:14px;background:var(--card);border:1.5px solid var(--line)}
@@ -183,10 +183,6 @@ sup{font-size:.72em}
 .rb.me i{background:var(--ob)}
 .rb.me span,.rb.me b{color:var(--bluet);font-weight:700}
 .rb b{text-align:right;font-weight:600}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,48px);margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
-@media(max-width:640px){.figs{grid-template-columns:minmax(0,1fr)}}
-.figs b{display:block;font:800 30px/1.05 Archivo,system-ui,sans-serif;margin-bottom:6px}
-.figs span{font-size:14px;color:var(--muted)}
 
 /* cite */
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
@@ -239,14 +235,10 @@ html.pager .card{padding:10px 12px}
 html.pager .card p{font-size:14px;margin-bottom:6px}
 html.pager .card p b{font-size:16px}
 html.pager .card figcaption{font-size:13px;margin-top:4px}
-html.pager .cmp h3{font-size:22px;margin-bottom:16px}
-html.pager .cb{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.6em;font-size:14.5px;margin:14px 0}
-html.pager .cb i{height:32px}
-html.pager .cb b{font-size:17px}
-html.pager .cmp figcaption{margin-top:14px}
 html.pager .lead{font-size:15px;margin-bottom:12px}
-html.pager .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
-html.pager .tab{min-height:40px;padding:0 8px;font-size:14px}
+html.pager .tabs{grid-template-columns:repeat(3,minmax(0,1fr)) 0 minmax(0,1fr);gap:6px;margin-bottom:10px}
+html.pager .tab{min-height:44px;padding:4px 6px;font-size:13px}
+html.pager .tlab{font-size:11px;letter-spacing:.08em}
 html.pager .verdict{margin-top:8px;gap:6px}
 html.pager .chip{padding:6px 11px;font-size:13px;gap:8px}
 html.pager .lw{display:none}
@@ -269,8 +261,6 @@ html.pager .seg{margin-top:10px}
 html.pager .rg h3{font-size:17px;margin:12px 0 6px}
 html.pager .rb{margin:5px 0;font-size:14px}
 html.pager .rb i{height:20px}
-html.pager .figs{margin:0;padding:0;border:0;gap:24px}
-html.pager .figs b{font-size:32px}
 html.pager #cite .two{gap:14px}
 html.pager .links{margin:10px 0}
 html.pager .bib{padding:12px 14px}
@@ -327,7 +317,6 @@ html.pager .foot{margin-top:16px;padding-top:12px}
 <section id="problem" class="yel">
  <div class="wrap">
   <h2>Pruners built for questions lose the moment</h2>
-  <div class="pgrid">
    <div class="cards">
     <figure class="card">
      <p><b>Question</b><span>What does the person take out?</span><em>A bag</em></p>
@@ -340,26 +329,20 @@ html.pager .foot{margin-top:16px;padding-top:12px}
      <figcaption>Needs every frame from start to end.</figcaption>
     </figure>
    </div>
-   <figure class="cmp">
-    <h3>Same pruner, same model, about 1 in 4 tokens kept</h3>
-    <div class="cb"><span>Question answering</span><i style="--w:93.3%"></i><b>93.3%</b></div>
-    <div class="cb g"><span>Grounding</span><i style="--w:73.8%"></i><b>73.8%</b></div>
-    <figcaption class="small">Accuracy kept vs. every token. FastVID on Qwen2.5-VL-7B: Video-MME for questions, Charades-STA for grounding.</figcaption>
-   </figure>
-  </div>
   <a class="next" href="#chain">Why?</a>
  </div>
 </section>
 
 <section id="chain">
  <div class="wrap">
-  <h2>Grounding needs an evidence chain</h2>
-  <p class="lead">Two things must survive pruning: the <b>evidence</b> and the <b>links</b> between frames.</p>
-  <div class="tabs" role="tablist" aria-label="Pruning strategy">
-   <button class="tab" role="tab" id="t-merge" data-m="merge" aria-selected="false">Merge similar</button>
-   <button class="tab" role="tab" id="t-sal" data-m="sal" aria-selected="false">Keep salient</button>
-   <button class="tab" role="tab" id="t-match" data-m="match" aria-selected="false">Match the sentence</button>
-   <button class="tab" role="tab" id="t-sem" data-m="sem" aria-selected="true">SemVID</button>
+  <h2>Existing pruners break the evidence chain</h2>
+  <p class="lead">Grounding needs two things to survive: the <b>evidence</b> and the <b>links</b> between frames. Each existing idea loses at least one; SemVID keeps both.</p>
+  <div class="tabs" role="tablist" aria-label="Existing pruning ideas and SemVID">
+   <span class="tlab ex" aria-hidden="true">Existing ideas</span><span class="tlab us" aria-hidden="true">Ours</span>
+   <button class="tab" role="tab" id="t-merge" data-m="merge" aria-selected="false" aria-label="Existing idea: merge similar">Merge similar</button>
+   <button class="tab" role="tab" id="t-sal" data-m="sal" aria-selected="false" aria-label="Existing idea: keep salient">Keep salient</button>
+   <button class="tab" role="tab" id="t-match" data-m="match" aria-selected="false" aria-label="Existing idea: match the sentence">Match the sentence</button>
+   <button class="tab" role="tab" id="t-sem" data-m="sem" aria-selected="true" aria-label="Ours: SemVID">SemVID</button>
   </div>
   <figure class="chainfig">
    <svg id="chainsvg" class="strip" role="img" aria-label="Eight frames pruned by the selected strategy, with links or breaks between neighbouring frames."></svg>
@@ -439,11 +422,6 @@ html.pager .foot{margin-top:16px;padding-top:12px}
   <div id="rbars"></div>
  </div>
  <div class="wrap">
-  <div class="figs">
-   <div><b>8.7%</b><span>of the compute, at 1 in 8</span></div>
-   <div><b>92.6% · 88.1%</b><span>kept on Qwen3-VL-8B at 1 in 8 (ActivityNet · Charades)</span></div>
-   <div><b>99.7% · 99.4%</b><span>video QA kept at 1 in 4 (LongVideoBench · Video-MME, LLaVA-OneVision-7B)</span></div>
-  </div>
   <a class="next" href="#cite">Paper and code</a>
  </div>
 </section>
@@ -534,11 +512,11 @@ const SEM=[...Array(F)].map((_,i)=>semRoles(i));
 const allOf=R=>[...R.ob,...R.mo,...R.cx];
 const MODES={
  merge:{cells:()=>[[0,0],[4,0],[7,0],[2,4],[6,4]],link:'track',ev:1,ln:3,
-  txt:'Merged without reading the sentence: the links stay, but small cues at the start and end vanish. e.g. ToMe, TokenSculpt'},
+  txt:'Merged without reading the sentence: the links stay, but small cues at the start and end vanish.',eg:'ToMe, TokenSculpt'},
  sal:{cells:i=>i>=3&&i<=5?cellsOf(60,40,160,90).slice(0,12):[],link:'track',ev:1,ln:2,
-  txt:'Tokens pile onto a few frames: the start and end go empty. e.g. FastV, FastVID'},
+  txt:'Tokens pile onto a few frames: the start and end go empty.',eg:'FastV, FastVID'},
  match:{cells:i=>{const p=pose(T(i));return p.held||p.door>.9?cellsOf(p.bx,p.by+2,p.bx+16,p.by+14).concat([[3,2]]):[[3,2],[4,2],[3,3]]},link:'same',ev:3,ln:1,
-  txt:'The same matching patch again and again: the changes between frames are missed. e.g. IVTP, LGTTP'},
+  txt:'The same matching patch again and again: the changes between frames are missed.',eg:'IVTP, LGTTP'},
  sem:{cells:i=>allOf(SEM[i]),link:'track',ev:3,ln:3,roles:true,
   txt:'Objects, motion and scene in every frame, more around the event: evidence and links both survive.'}
 };
@@ -652,10 +630,14 @@ function setMode(m){
  const W=['','low','medium','high'],lv=n=>'<span class="lv" aria-hidden="true">'+[1,2,3].map(k=>k<=n?'<i class="f"></i>':'<i></i>').join('')+'</span>';
  $('#vE').innerHTML='Evidence<span class="lw"> kept</span> '+lv(M.ev)+'<b>'+W[M.ev]+'</b>';
  $('#vL').innerHTML='Links<span class="lw"> between frames</span> '+lv(M.ln)+'<b>'+W[M.ln]+'</b>';
- $('#ctext').textContent=M.txt;
+ $('#ctext').innerHTML=M.txt+(M.eg?'<span class="eg">e.g. '+M.eg+'</span>':'');
 }
-$$('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.m)));
-$('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const ts=$$('.tab'),i=ts.findIndex(t=>t.getAttribute('aria-selected')==='true'),n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];n.focus();setMode(n.dataset.m)});
+/* the tabs step through the existing ideas, then SemVID, until the reader picks one */
+let chainUser=false,ct=0;
+const CYC=['merge','sal','match','sem'];
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{chainUser=true;setMode(t.dataset.m)}));
+$('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;chainUser=true;const ts=$$('.tab'),i=ts.findIndex(t=>t.getAttribute('aria-selected')==='true'),n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];n.focus();setMode(n.dataset.m)});
+setInterval(()=>{if(chainUser||RM||document.hidden||!$('#chain').classList.contains('run'))return;if(++ct>=(CM==='sem'?3:2)){ct=0;setMode(CYC[(CYC.indexOf(CM)+1)%CYC.length])}},1600);
 
 /* method: tokens kept per frame, then the roles inside one frame */
 const bsvg=$('#budget'),mframe=$('#mframe'),MI=3;
@@ -698,11 +680,11 @@ $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navig
    the listed elements move into the pages, a nested list becomes one row */
 const PAGES={
  top:[{cls:'blue',sel:['.field>.pill','.field>h1','.field>.sub','.who','.glance']},{sel:['.field>.plain','.query','#viewer','#strip','.stage>.key']}],
- problem:[{sel:[':scope>.wrap>h2','.cards']},{sel:['.cmp','.next']}],
+ problem:[{sel:[':scope>.wrap>h2','.cards','.next']}],
  chain:[{sel:[':scope>.wrap']}],
  method:[{sel:['.two>div>h2','#steps','#mstepcap','#budget','#mframe','.mfig>figcaption','.two>div>.small','.next']}],
  edge:[{sel:[':scope>.wrap>h2','.vrow:nth-child(-n+2)']},{sel:['.vrow:nth-child(n+3)','.next']}],
- results:[{sel:['.wrap.two']},{sel:['.figs','.next']}],
+ results:[{sel:['.wrap.two','.next']}],
  cite:[{sel:[':scope>.wrap']}]
 };
 const PAGER=matchMedia('(max-width: 760px) and (orientation: portrait)'),root=document.documentElement,mainEl=$('main'),moved=[];
@@ -742,7 +724,7 @@ mainEl.addEventListener('scroll',()=>{const m=mainEl.scrollHeight-mainEl.clientH
 setPages(PAGER.matches);
 
 /* first draw */
-drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);setMode('sem');drawBudget();showStep(RM?3:0);
+drawHero();mini('miniqa',[6]);mini('minivtg',[1,2,3,4,5,6]);setMode(RM?'sem':'merge');drawBudget();showStep(RM?3:0);
 if(RM){cur=F;applyHero();showViewer(4,true)}else{showViewer(0,false);heroStep()}
 setInterval(()=>{if(auto&&!document.hidden&&$('#method').classList.contains('run'))showStep((step+1)%4)},2800);
 fitPages();document.fonts?.ready.then(fitPages);
